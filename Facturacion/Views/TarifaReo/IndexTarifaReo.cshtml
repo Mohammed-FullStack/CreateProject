@@ -1,0 +1,211 @@
+﻿@model IEnumerable<BaseDatos.Tarifa_Liquidation_Reo>
+
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="card mb3">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tabbable tabbable-custom tabbable-noborder">
+                    <div class="portlet">
+                        <div class="portlet-title">
+                            <div class="caption pts pbn">
+                                <span class="caption-subject font-blue-sharp bold uppercase" id="listcentrado">
+                                    Lista Tarifa Reo
+                                </span>
+                            </div>
+
+                            <div class="actions">
+                                <a class="btn btn-default btn-circle" title="Añadir" href="~/TarifaReo/AddTarifaReo">
+                                    <i class=" fa fa-plus">
+                                    </i> Añadir Tarifa Reo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-bordered responsivo table-striped  dt-responsive" id="tablaTarifaReo" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.InversorName)
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.PortfolioName)
+                                </th>
+                                <th class="searcheable">
+                                    Tarifa
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.Reference)
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.Fee)
+                                </th>
+
+
+
+                                <th class="searcheable">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.InversorName)
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.PortfolioName)
+                                </th>
+                                <th class="searcheable">
+                                    Tarifa
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.Reference)
+                                </th>
+                                <th class="searcheable">
+                                    @Html.DisplayNameFor(model => model.Fee)
+                                </th>
+
+
+
+                                <th hidden></th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.InversorName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.PortfolioName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tarifa.TarifaName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Reference)
+                                    </td>
+                                    @{
+                                        if (item.Fee != null && item.Fee != 0)
+                                        {
+                                            <td class="stile">
+                                                @Html.DisplayFor(modelItem => item.Fee)%
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="stile">
+                                                @Html.DisplayFor(modelItem => item.FeeEuro)€
+                                            </td>
+                                        }
+                                    }
+
+
+
+
+                                    <td>
+                                        <a class="btn btn-xs btn-primary" href='@Url.Action("EditTarifaReo", "TarifaReo", new { id = @item.Id_Tarifa_Liquidation_Reo })' formtarget="_blank"><i class="fas fa-pencil-alt"></i></a>
+
+                                        <a class="btn btn-xs btn-danger btn-to-del" onclick="btnsweetAlert('@item.Id_Tarifa_Liquidation_Reo','@item.InversorName',this)"><i class="fas fa-trash-alt"></i> </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        $('#tablaTarifaReo tfoot th').each(function () {
+            var title = $(this).text();
+            $(this).html('<input type="text" class="form-control input input-sm" placeholder="Buscar ' + title + '" />');
+        });
+
+        var tablaBase = $('#tablaTarifaReo').DataTable({
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": false,
+            "bAutoWidth": false,
+            "searching": true
+
+        });
+
+        tablaBase.columns('.searcheable').every(function () {
+            var that = this;
+
+            $('input[type=text]', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+    });
+
+    function btnsweetAlert(id, inv, obj) {
+        var rowdelete = $(obj).closest('tr');
+        const swalWithBootstrapButtons = Swal.mixin({
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: true,
+        })
+        swalWithBootstrapButtons.fire({
+            title: "Se va eliminar tarifa REO con el siguiente inversor, estas seguro?, " + inv,
+            type: 'warning',
+            confirmButtonText: '¡Si Elimina!',
+            showCancelButton: true,
+            cancelButtonText: 'No,cancela',
+            reverseButtons: true
+        }).then(function (willDelete) {
+            if (willDelete.value) {
+
+                $.ajax({
+
+                    type: "POST",
+                    contentType: 'application/json',
+                    url: '@Url.Action("Deletes", "TarifaReo")',
+                    data: JSON.stringify({ ID: id }),
+
+                    success: function (response) {
+                        if (response.success) {
+                            rowdelete.remove();
+                            Swal.fire({
+                                type: "success",
+                                title: "Eliminada Correctamente: " + inv + ""
+                            })
+                        } else {
+                            Swal.fire({
+                                type: 'warning',
+                                title: "Error al Eliminar: " + inv + ""
+                            })
+                        }
+                    },
+                    Error: function (responseError) {
+                        if (responseError) {
+                            Swal.fire({
+                                type: 'warning',
+                                title: "Esta Eliminado Corectamente..!",
+                                showCancelButton: true,
+                                cancelButtonText: ''
+                            })
+                        }
+                    }
+
+                });
+            }
+        });
+    }
+</script>

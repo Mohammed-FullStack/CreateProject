@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="04b712eb39cb4b3ca10db4e621784c1a" Name="Diagram1" ZoomLevel="40">
+        <EntityTypeShape EntityType="kepler_Model.CM_CoM_Companies" Width="1.5" PointX="5.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="kepler_Model.PM_Owners" Width="1.5" PointX="7.5" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="kepler_Model.PM_Portfolios" Width="1.5" PointX="10.5" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="kepler_Model.UM_Roles" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="kepler_Model.UM_Users" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="kepler_Model.FK_CM_CoM_Companies_UM_UsersDischarge" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_CM_CoM_Companies_UM_UsersModified" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Owners_Companies" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Portfolios_Companies" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Users_Companies" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Owners_Portfolio" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Owners_UM_Users_Discharge" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Owners_UM_Users_Modified" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Portfolios_UM_Users_DischargeUser" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Portfolios_UM_Users_ModifiedUser" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Portfolios_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Roles_FunctionalResponsible" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="kepler_Model.FK_Users_Manager" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="kepler_Model.PM_Teams" Width="1.5" PointX="12.75" PointY="5.5" />
+        <AssociationConnector Association="kepler_Model.FK_Teams_Portfolio" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Teams_UM_Users_Discharge" />
+        <AssociationConnector Association="kepler_Model.FK_PM_Teams_UM_Users_Modified" />
+        <AssociationConnector Association="kepler_Model.FK_Teams_Users" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

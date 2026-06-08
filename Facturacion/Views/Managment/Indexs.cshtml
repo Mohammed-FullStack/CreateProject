@@ -1,0 +1,269 @@
+﻿@model IEnumerable<BaseDatos.Managment>
+
+@{
+    ViewBag.Title = "Index";
+
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <div class="embed-responsive">
+
+                            <div class="portlet">
+                                <div class="portlet-title">
+                                    <div class="caption pts pbn">
+                                        <span class="caption-subject font-blue-sharp bold uppercase" id="listcentrado">
+                                            Lista Managment
+                                        </span>
+                                    </div>
+                                    <div class="actions">
+                                        <a class="btn btn-default btn-circle" title="Añadir" href="~/Managment/Add">
+                                            <i class=" fa fa-plus">
+                                            </i> Añadir Managment
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="table table-striped table-bordered dt-responsive nowrap" id="tablaManagment">
+                                <thead>
+                                    <tr>
+                                        <th class="searcheable">
+                                            Inversor
+                                        </th>
+                                        <th class="searcheable">
+                                            Portfolio
+                                        </th>
+                                        <th class="searcheable">
+                                            Project Manager
+                                        </th>
+                                        <th class="searcheable">
+                                            Category
+                                        </th>
+                                        <th class="searcheable">
+                                            Date
+                                        </th>
+                                        <th class="searcheable">
+                                            Invoice
+                                        </th>
+                                        <th class="searcheable">
+                                            Periodicity
+                                        </th>
+                                        <th class="searcheable">
+                                            Tarifa
+                                        </th>
+                                        <th class="searcheable">
+                                            Reference
+                                        </th>
+                                        <th class="searcheable">
+                                            Base
+                                        </th>
+
+                                        <th class="searcheable">
+                                            Fee
+                                        </th>
+
+                                        <th class="searcheable">
+                                            Total Amount
+                                        </th>
+                                        <th class="searcheable">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th class="searcheable">
+                                            Inversor
+                                        </th>
+                                        <th class="searcheable">
+                                            Portfolio
+                                        </th>
+                                        <th class="searcheable">
+                                            Project Manager
+                                        </th>
+                                        <th class="searcheable">
+                                            Category
+                                        </th>
+                                        <th class="searcheable">
+                                            Date
+                                        </th>
+                                        <th class="searcheable">
+                                            Invoice
+                                        </th>
+                                        <th class="searcheable">
+                                            Periodicity
+                                        </th>
+                                        <th class="searcheable">
+                                            Tarifa
+                                        </th>
+                                        <th class="searcheable">
+                                            Reference
+                                        </th>
+                                        <th class="searcheable">
+                                            Base
+                                        </th>
+
+                                        <th class="searcheable">
+                                            Fee
+                                        </th>
+
+                                        <th class="searcheable">
+                                            Total Amount
+                                        </th>
+                                        <th hidden></th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.InversorName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.PortfolioName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.ProjectManagerName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Categorys.Category)
+                                            </td>
+                                            <td class="datacenter">
+                                                @Html.DisplayFor(modelItem => item.Date)
+                                            </td>
+                                            <td class="stile">
+                                                @Html.DisplayFor(modelItem => item.Invoice)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Periodicitys.Periodicity)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Tarifa.TarifaName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Reference)
+                                            </td>
+                                            <td class="stile">
+                                                @Html.DisplayFor(modelItem => item.Base) €
+                                            </td>
+
+                                            @{
+                                                if (item.Fee != null && item.Fee != 0)
+                                                {
+                                                    <td class="stile">
+                                                        @Html.DisplayFor(modelItem => item.Fee)€
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td class="stile">
+                                                        @Html.DisplayFor(modelItem => item.FeePorcentaje)%
+                                                    </td>
+                                                }
+                                            }
+
+                                            <td class="stile">
+                                                @Html.DisplayFor(modelItem => item.TotalAmount)€
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-xs btn-primary" href='@Url.Action("Edit", "Managment", new { id = @item.IdManagment })' formtarget="_blank"><i class="fas fa-pencil-alt"></i></a>
+
+                                                @*<a class="btn btn-danger btn-sm" onclick="Delete('@Url.Action("Delete", "Employee", new { id=@item.EmployeeID})')"><i class="fa fa-trash fa-lg"></i></a>*@
+                                                <a class="btn btn-xs btn-danger btn-to-del" onclick="btnsweetAlert2('@item.IdManagment','@item.InversorName',this)"><i class="fas fa-trash-alt"></i> </a>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+           
+        </div>
+    </div>
+
+
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $('#tablaManagment tfoot th').each(function () {
+            var title = $(this).text();
+            $(this).html('<input type="text" class="form-control input input-sm" placeholder="Buscar ' + title + '" />');
+        });
+
+        var tablaBase = $('#tablaManagment').DataTable({
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": false,
+            "bAutoWidth": false,
+            "searching": true
+
+        });
+
+        tablaBase.columns('.searcheable').every(function () {
+            var that = this;
+
+            $('input[type=text]', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+    });
+    function btnsweetAlert2(id, inv, obj) {
+        var rowdelete = $(obj).closest('tr');
+        const swalWithBootstrapButtons = Swal.mixin({
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: true,
+        })
+        swalWithBootstrapButtons.fire({
+            title: "Se va eliminar managment con el siguiente inversor, estas seguro?, " + inv,
+            type: 'warning',
+            confirmButtonText: '¡Si Elimina!',
+            showCancelButton: true,
+            cancelButtonText: 'No,cancela',
+            reverseButtons: true
+        }).then(function (willDelete) {
+            if (willDelete.value) {
+
+                $.ajax({
+
+                    type: "POST",
+                    contentType: 'application/json',
+                    url: '@Url.Action("Deletes", "Managment")',
+                    data: JSON.stringify({ ID: id }),
+
+                    success: function (response) {
+                        if (response.success) {
+                            rowdelete.remove();
+                            Swal.fire({
+                                type: "success",
+                                title: "Eliminada Correctamente: " + inv + ""
+                            })
+                        } else {
+                            Swal.fire({
+                                type: 'warning',
+                                title: "Error al Eliminar: " + inv + ""
+                            })
+                        }
+                    },
+                    Error: function (responseError) {
+                        if (responseError) {
+                            Swal.fire({
+                                type: 'warning',
+                                title: "Esta Eliminado Corectamente..!",
+                                showCancelButton: true,
+                                cancelButtonText: ''
+                            })
+                        }
+                    }
+
+                });
+            }
+        });
+    }
+</script>

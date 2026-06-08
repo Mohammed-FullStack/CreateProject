@@ -1,0 +1,28 @@
+﻿.divCollapseComunity {
+    border: 1px solid #888;
+    padding: 15px 20px;
+    margin: 20px 25px;
+}
+
+.btnsHeadCollapse {
+    float: right;
+    padding: 15px 0px;
+}
+
+
+.divCollapseComunity table {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+
+    .divCollapseComunity table th, .divCollapseComunity table td {
+        width: auto !important;
+        white-space: normal;
+        /*text-overflow: ellipsis;*/
+        overflow: hidden;
+    }
+
+
+    .divCollapseComunity table tfoot input{
+        width: 100% !important;
+    }

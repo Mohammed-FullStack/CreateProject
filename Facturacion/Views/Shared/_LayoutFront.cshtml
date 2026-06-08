@@ -1,0 +1,26 @@
+﻿@using System.Threading
+@{
+    // Se guarda en la variable lang el idioma actual que estaba almacenado en la cookie
+    var lang = (Request.Cookies["lang"] != null) ? Request.Cookies["lang"].Value : Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="~/Recursos/css/login.css" rel="stylesheet" />
+    @Html.Partial("_BasicCss")
+    @Html.Partial("_BasicCss2")
+    <link rel="shortcut icon" href="~/Assets/img/favicon.ico" />
+    <link href="~/Assets/css/login.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="login">
+    <div class="logo">
+        <a href="~/Account/Index"><img src="~/Assets/img/logo.png" alt="" /></a>
+    </div>
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    @Html.Partial("_BasicJS")
+</body>
+</html>

@@ -1,0 +1,128 @@
+﻿body {
+    background: #ddedfc;
+}
+
+
+.btn-circle {
+    border-radius: 25px !important;
+}
+
+.btn-default {
+    color: #333;
+    background-color: #fff;
+    border-color: #ccc;
+}
+
+.btn-default {
+    border-width: 1px;
+    padding: 6px 13px;
+}
+
+    .btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active {
+        color: #666666;
+        background-color: #d4d4d4;
+        border-color: #b3b3b3;
+    }
+.btn-primary {
+    color: #fff;
+    background-color: #428bca;
+    border-color: #357ebd;
+}
+
+.btn-xs {
+    padding: 1px 5px;
+}
+.fas.fa-trash-alt {
+    color: white;
+}
+.fas.fa-eye {
+    color: white;
+}
+
+.font-blue-sharp {
+    color: #5C9BD1 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+   
+}
+
+/*#textocentrado {
+    margin: 450px;
+    width:150px;
+}
+#listcentrado {
+    margin: 650px;
+}
+#Sumarycentrado {
+    margin: 850px;
+}*/
+
+ul.nav.nav-tabs {
+    margin: 10px 0px;
+}
+
+    ul.nav.nav-tabs li:not(.active) a {
+        background-color: #eeeeee;
+       
+    }
+
+    ul.nav.nav-tabs li.active a {
+        border-top: 3px solid #FF0000;
+    }
+
+body.page-md {
+    background: #f3f5f9;
+}
+
+.img-circle {
+    border-radius: 50%;
+}
+
+.username {
+    color: #7FB0DA;
+    font-weight: 700 !important;
+}
+
+.portlet {
+    margin-top: 0px;
+    margin-bottom: 25px;
+    padding: 0px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    -ms-border-radius: 2px;
+    -o-border-radius: 2px;
+    border-radius: 2px;
+}
+
+    .portlet > .portlet-title {
+        border-bottom: 0px solid #eee;
+        padding: 0;
+        margin-bottom: 10px;
+        min-height: 41px;
+        -webkit-border-radius: 2px 2px 0 0;
+        -moz-border-radius: 2px 2px 0 0;
+     
+        border-radius: 2px 2px 0 0;
+    }
+
+        .portlet > .portlet-title > .actions {
+            float: right;
+            display: inline-block;
+            padding: 0px 0;
+        }
+
+        .portlet > .portlet-title > .caption {
+            float: left;
+            display: inline-block;
+            font-size: 18px;
+            line-height: 18px;
+            padding: 10px 0;
+        }
+
+.stile {
+    text-align: right;
+}
+.datacenter{
+    text-align:center;
+}
+

@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/js")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render()
+  
+
+</head>
+<body>
+    <header class="cm-header">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="page-logo">
+                <a href="~/Account/Index" class="logo-default">
+                    <img src="/Assets/img/logoint.png" alt="Logo">
+                </a>
+                <div class="menu-toggler sidebar-toggler"></div>
+            </div>
+            @if (User.Identity.IsAuthenticated && ViewBag.Menu != null)
+            {
+
+
+                <div class="collapse navbar-collapse float-lg-right float-md-left" id="navMainMenu">
+
+                </div>
+            }
+
+
+            <ul class="navbar-nav ml-auto ml-md-0">
+
+                <li class="nav-item dropdown no-arrow">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-tags" title="Catalogos"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                        <a class="dropdown-item" href="~/CatalogBoarding/ListCatalogBoarding">Catalog Boarding</a>
+                        <a class="dropdown-item" href="~/TarifaMagnament/Index">Tarifa Managment</a>
+                        <a class="dropdown-item" href="~/TarifaSecured/ListTarifaSecured">Tarifa Liquidation Secured</a>
+                        <a class="dropdown-item" href="~/TarifaReo/IndexTarifaReo">Tarifa Liquidation Reo</a>
+                        <a class="dropdown-item" href="~/TarifaUnsecured/ListTarifaUnsecured">Tarifa Liquidation Unsecured</a>
+
+                    </div>
+                </li>
+            </ul>
+    @*@if (ViewBag.Usuario != null && User.Identity.IsAuthenticated)*@
+       
+                <span class="username username-hide-on-mobile" style="padding:inherit">@ViewBag.Usuario.usr</span>
+                <a class="nav-item cm-settings" data-toggle="modal" data-target="#logoutModal" href="#">
+                    <img class="img-circle" src="/Assets/img/avatar.png" width="30" height="30" alt="Cerrar sesión">
+                </a>
+       
+            @*else
+            {
+                <span class="navbar-text">Login</span>
+                <a class="nav-item cm-settings" data-toggle="modal" data-target="#loginModal" href="#">
+                    <img src="~/Recursos/img/login.png" width="30" height="30" alt="Iniciar sesión">
+                </a>
+            }*@
+
+
+        </nav>
+
+    </header>
+
+ 
+    <div class="container-fluid">
+
+        @RenderBody()
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Cerrar sesión</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Seleccione "Cerrar sesión" a continuación si está listo para finalizar su sesión actual.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="@Url.Action("LogOut", "Account")">Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    @RenderSection("scripts", required: false)
+
+
+
+
+</body>
+</html>
+
+<style>
+    .cm-topmenu {
+        background-color: #E6E6E6;
+        margin-bottom: 5px;
+        padding-bottom: 1px;
+        padding-top: 1px;
+    }
+
+    .cm-header {
+        margin-bottom: 5px;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    .ui-menu {
+        overflow: hidden;
+    }
+
+        .ui-menu .ui-menu {
+            overflow: visible !important;
+        }
+
+        .ui-menu > li {
+            float: left;
+            display: block;
+            width: auto !important;
+        }
+
+        .ui-menu ul li {
+            display: block;
+            float: none;
+        }
+
+            .ui-menu ul li ul {
+                left: 120px !important;
+                width: 100%;
+            }
+
+                .ui-menu ul li ul li {
+                    width: auto;
+                }
+
+                    .ui-menu ul li ul li a {
+                        float: left;
+                    }
+
+        .ui-menu > li {
+            margin: 5px 5px !important;
+            padding: 0 0 !important;
+        }
+
+            .ui-menu > li > a {
+                float: left;
+                display: block;
+                clear: both;
+                overflow: hidden;
+            }
+
+
+
+        .ui-menu .ui-menu .ui-menu li {
+            float: left;
+            display: block;
+        }
+    nav{
+        padding:0;
+    }
+
+   
+
+
+ 
+</style>
+
+

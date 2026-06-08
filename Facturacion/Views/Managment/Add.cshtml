@@ -1,0 +1,313 @@
+﻿@model BaseDatos.Managment
+@{
+    ViewBag.Title = "AddEditMagnament";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/v4-shims.css">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="container">
+        <span class="caption-subject font-blue-sharp bold uppercase" id="textocentrado">
+            Añadir Managment
+        </span>
+        @if (!string.IsNullOrEmpty(ViewBag.Message))
+        {
+            if (ViewBag.Success)
+            {
+                <div class="alert alert-success modal-open">
+                    <strong><i class="fas fa-info"></i> Exito </strong>@ViewBag.Message
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    <strong><i class="fas fa-exclamation-triangle"></i> Error </strong>@ViewBag.Message
+                </div>
+            }
+        }
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-3">
+                        @if (ViewBag.ListInversores != null)
+                        {
+                            @Html.LabelFor(Model => Model.IdInversor)
+                            var cargaPortfolio = "loadSelect(this,'#IdPortfolio','" + Html.Raw(Url.Content("~/PortFolios/PortfolioByInversor")) + "');";
+                            @Html.DropDownList("ListInversores", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "idCompany", @onchange = cargaPortfolio, @Name = "idinversor" })
+                            @Html.ValidationMessageFor(Model => Model.IdInversor, "", new { @class = "text-danger" })
+                        }
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.IdPortfolio, htmlAttributes: new { @class = "control-label " })
+                        @{
+                            var cargaPrejectManagment = "loadSelect(this,'#IdProjetManager','" + Html.Raw(Url.Content("~/ProjectManger/ProjectManagmentBYPortfolio")) + "');";
+                        }
+                        @Html.DropDownList("ListPortfolios", null, "Selecione", htmlAttributes: new { @class = "form-control", @id = "IdPortfolio", @onchange = cargaPrejectManagment, @Name = "idportfolio" })
+                        @Html.ValidationMessageFor(model => model.IdPortfolio, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.IdProjectManager, htmlAttributes: new { @class = "control-label " })
+
+                        @Html.DropDownList("ListProjectManagment", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "IdProjetManager", @Name = "IdProjectManager" })
+                        @Html.ValidationMessageFor(model => model.IdProjectManager, "", new { @class = "text-danger" })
+
+                    </div>
+                </div>
+                <div class="form-row">
+
+
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Categorys.Category, htmlAttributes: new { @class = "control-label " })
+                        @{
+                            var cargaTarifa = "loadSelectTwo(this,'#IdTarifa','" + Html.Raw(Url.Content("~/Tarifa/TarifaByCategory")) + "',null,'&isManagment=true');";
+                        }
+                        @Html.DropDownList("ListCategory", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "IdCategory", @onchange = cargaTarifa, @Name = "idCategory" })
+                        @Html.ValidationMessageFor(model => model.IdCategory, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Tarifa, htmlAttributes: new { @class = "control-label " })
+                        @*@Html.DropDownListFor(Model => Model.IdTarifa, ViewBag.ListTarifa as SelectList, "Selecione", htmlAttributes: new { @class = "form-control" })*@
+                        @Html.DropDownListFor(Model => Model.IdTarifa, ViewBag.ListTarifa as SelectList, "Selecione", htmlAttributes: new { @class = "form-control", @id = "IdTarifa" })
+                        @Html.ValidationMessageFor(model => model.IdTarifa, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Invoice)
+
+                        @Html.EditorFor(model => model.Invoice, new { htmlAttributes = new { @class = "form-control form-group" } })
+                        @Html.ValidationMessageFor(model => model.Invoice, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.IdPeriodicity)
+                        @Html.DropDownListFor(Model => Model.IdPeriodicity, ViewBag.PerioDicity as SelectList, "Selecione", htmlAttributes: new { @class = "form-control form-group" })
+                        @Html.ValidationMessageFor(model => model.IdPeriodicity, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Date)
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control ", @placeholder = "dd/mm/yyyy", @id = "dteStart" } })
+                            <div class="input-group-prepend">
+                                <div class="input-group-text" onclick="$('#dteStart').datepicker('show');"><img src="~/Content/img/descarga.jpg" width="17" /></div>
+                            </div>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Reference)
+                        @Html.EditorFor(model => model.Reference, new { htmlAttributes = new { @class = "form-control form-group", @id = "reference", @readonly = "readonly" } })
+                        @Html.ValidationMessageFor(model => model.Reference, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+                <div class=" form-row">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Base)
+                        @*@Html.EditorFor(Model => Model.Base, ViewBag.Disabled ? (object)new { htmlAttributes = new { @class = "form-control form-control-sm", @id = "base", @readonly = "" } } : (object)new { htmlAttributes = new { @class = "form-control form-control-sm", @id = "base" } })*@
+                        <div class="input-group" onclick="obtenerFeeYBase()">
+                            @Html.EditorFor(model => model.Base ,"", new { htmlAttributes = new { @class = "form-control form-group", @id = "base", } })
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fa fa-refresh"></i></div>
+                            </div>
+
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Base, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Fee)
+                        @*@Html.RadioButtonFor(model => model.FeeTypeSelected, "Fee", new { @id = "option1" })*@
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.Fee, new { htmlAttributes = new { @class = "form-control form-group", @id = "fee", @readonly = "readonly" } })
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">€</div>
+                            </div>
+
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Fee, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.FeePorcentaje)
+                        @*@Html.RadioButtonFor(model => model.FeeTypeSelected, "Porcentaje", new { @id = "option2" })*@
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.FeePorcentaje, new { htmlAttributes = new { @class = "form-control form-group", @id = "feePorcentaje", @readonly = "readonly" } })
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">%</div>
+                            </div>
+                            @Html.ValidationMessageFor(model => model.FeePorcentaje, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+                    <div class="form-group col-md-3">
+                        @Html.LabelFor(model => model.TotalAmount)
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.TotalAmount, new { htmlAttributes = new { @class = "form-control form-group", @id = "TotalAmount", @readonly = "readonly" } })
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">€</div>
+                            </div>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.TotalAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form fa-group">
+                    <div class="form-row">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Guardar" class="btn btn-primary" onclick="obtenerFeeYBase()" />
+                            <input type="button" value="Volver" onclick="ReturnAlView()" class="btn btn-default" />
+                            @*<input type="button" value="calculate" onclick="obtenerFeeYBase()" class="btn btn-success" />*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+<script type="text/javascript">
+
+    function ReturnAlView() {
+        window.location.href = '/Account/Index?activeTab=' + 2;
+    }
+    $(".alert").fadeTo(1500, 150).slideUp(150, function () {
+        $(".alert").alert('close');
+        window.location.href = '/Account/Index?activeTab=' + 2;
+    });
+
+    var idEuro = $("#euro option:selected").val();
+    var idPorcentaje = $("#porcentaje option:selected").val();
+
+    $('input[type=radio]').change(function () {
+        if ($("#option1").is(':checked')) {
+
+            $("#feePorcentaje").prop('readonly', true).val(" ");
+            $("#fee").prop('readonly', false);
+
+        } else if ($("#option2").is(':checked')) {
+
+            $("#feePorcentaje").prop('readonly', false);
+            $("#fee").prop('readonly', true).val(" ");
+        }
+    });
+
+
+
+    $(function () {
+        $('#IdTarifa ').change(obtenerFeeYBase).keyup(obtenerFeeYBase);
+
+    });
+
+    function obtenerFeeYBase() {
+
+        var IdInversor = $("#idCompany option:selected").val();
+        var IdPortfolio = $("#IdPortfolio option:selected").val();
+        var IdProjectManager = $("#IdProjetManager option:selected").val();
+        var IdCategory = $("#IdCategory option:selected").val();
+        var IdTarifa = $("#IdTarifa option:selected").val();
+        var FeeTypeSelected = $("input[name='FeeTypeSelected']:checked").val();
+        var Base = $("#base").val();
+        var Managment = { IdInversor, IdPortfolio, IdProjectManager, IdCategory, IdTarifa, FeeTypeSelected, Base }
+
+
+        $.ajax({
+            type: "GET",
+            data: Managment,
+            dataType: 'json',
+            url: '/Managment/ObtenerBaseFees',
+            //? idPortfolio = ' + idPortfolio + ' & Tarifa=' + idTarifa + '& idInversor=' + idInversor + '& idCategory=' + idCategory,
+            success: function (result) {
+                if (result != null) {
+
+                    $("#fee").val(result.Fee);
+                    $("#base").val(result.Base);
+                    $("#feePorcentaje").val(result.FeePorcentaje);
+                    $("#reference").val(result.Reference);
+                    $("#TotalAmount").val(result.TotalAmount);
+
+
+                    if (result.Base != null) {
+                        $("#base").attr('disabled', true);
+                    } else {
+                        $("#base").attr('disabled', false);
+                    }
+
+
+                }
+            }
+        });
+    }
+
+    $(function () {
+        $('#IdCategory').change(ObtenerDatosTarifa).keyup(ObtenerDatosTarifa);
+    });
+    function ObtenerDatosTarifa() {
+        var IdInversor = $("#idCompany option:selected").val();
+        var IdPortfolio = $("#IdPortfolio option:selected").val();
+        var IdCategory = $("#IdCategory option:selected").val();
+    
+        var tarifa = { IdInversor, IdPortfolio, IdCategory };
+        $.ajax({
+            type: "Post",
+            data: tarifa,
+            dataType: 'json',
+            url: '/Managment/RecuperarTarifa',
+            success: function (result) {
+                if (result != null) {
+
+                    $("#IdTarifa").val(result.IdTarifa);
+
+                }
+            }
+
+        });
+    }
+
+
+
+
+
+
+
+    //$(function () {
+    //    $('#fee').change(deshabilitar);
+    //});
+    //$(function () {
+    //    $('#feePorcentaje').change(deshabilitar);
+    //});
+
+    //function deshabilitar() {
+    //    var euro = document.getElementById("fee");
+    //    var porcentaje = document.getElementById("feePorcentaje");
+
+    //    if (euro != null) {
+    //        document.getElementById("feePorcentaje").disabled = true;
+    //        document.getElementById("fee").disabled = false;
+    //        //document.getElementById("fee").ready();
+    //    }else (porcentaje != null) {
+    //        document.getElementById("fee").disabled = true;
+    //        document.getElementById("feePorcentaje").disabled = false;
+    //        //document.getElementById("feePorcentaje").ready();
+    //    }
+
+    //    }
+
+
+    $("#dteStart").datepicker({
+        format: "dd/mm/yyyy"
+    });
+
+</script>
+

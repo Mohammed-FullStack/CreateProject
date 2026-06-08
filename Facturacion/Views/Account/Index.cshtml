@@ -1,0 +1,77 @@
+﻿@{
+        ViewBag.Title = "Index";
+
+    }
+
+
+
+
+<script type="text/javascript">
+        $(document).ready(function () {
+
+
+            var activeTab = @Html.Raw(@ViewBag.TabToShow);
+
+
+            var pestanaInicial = $("#nav-home-tab");
+            pestanaInicial.removeClass("active");
+            pestanaInicial.parent().removeClass("active");
+            //console.log(pestanaInicial);
+            //console.log(pestanaInicial.parent());
+
+            var pestana = $("#" + activeTab);
+            pestana.addClass("active");
+            pestana.parent().addClass("active");
+
+            if (activeTab == 1) {
+                //$("#nav-home").removeClass("active");
+                $("#nav-home").removeClass("show active");
+                $("#nav-profile").addClass("show active");
+            }
+            else if (activeTab == 2) {
+                $("#nav-home").removeClass("show active");
+                $("#nav-contact").addClass("show active");
+            }
+            else if (activeTab == 3) {
+                $("#nav-home").removeClass("show active");
+                $("#nav-Liquidation").addClass("show active");
+            }
+
+
+
+        });
+
+
+    </script>
+  
+
+
+        <div class="card mb3">
+      
+                <ul class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <li class="active"><a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Summary</a></li>
+                    <li><a class="nav-item nav-link" id="1" data-toggle="tab" href="#nav-profile" role="tab" aria-controls="nav-profile" aria-selected="false">Boarding</a></li>
+                    <li><a class="nav-item nav-link" id="2" data-toggle="tab" href="#nav-contact" role="tab" aria-controls="nav-contact" aria-selected="false">Managment</a></li>
+                    <li><a class="nav-item nav-link" id="3" data-toggle="tab" href="#nav-Liquidation" role="tab" aria-controls="nav-contact" aria-selected="false">Liquidation</a></li>
+                </ul>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="tabbable tabbable-custom tabbable-noborder">
+                                <div class="tab-content" id="nav-tabContent">
+                                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">@Html.Action("IndexSummary", "Summary")</div>
+                                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">@Html.Action("ListaBoarding", "Boarding")</div>
+                                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">@Html.Action("Indexs", "Managment")</div>
+                                    <div class="tab-pane fade" id="nav-Liquidation" role="tabpanel" aria-labelledby="nav-contact-tab">@Html.Action("ListLiquidation", "Liquidation")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           
+        </div>
+   
+
+
+
+

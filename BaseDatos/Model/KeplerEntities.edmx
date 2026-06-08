@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="kepler_Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CM_CoM_Companies">
+          <Key>
+            <PropertyRef Name="idCompany" />
+          </Key>
+          <Property Name="idCompany" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="businessName" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="cif" Type="varchar" MaxLength="15" />
+          <Property Name="idEconomicActivity" Type="int" />
+          <Property Name="idRoadType" Type="int" />
+          <Property Name="streetAddress" Type="varchar" MaxLength="255" />
+          <Property Name="numberAddress" Type="varchar" MaxLength="50" />
+          <Property Name="floorAddress" Type="varchar" MaxLength="50" />
+          <Property Name="idCountry" Type="int" />
+          <Property Name="idProvince" Type="int" />
+          <Property Name="idTown" Type="int" />
+          <Property Name="zipCode" Type="varchar" MaxLength="20" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+          <Property Name="idTownBusinessRegistration" Type="int" />
+          <Property Name="idProvinceBusinessRegistration" Type="int" />
+          <Property Name="idCountryBusinessRegistration" Type="int" />
+          <Property Name="inscriptionBusinessRegistration" Type="nchar" MaxLength="500" />
+          <Property Name="idBankAccount" Type="int" />
+          <Property Name="idNotary" Type="int" />
+          <Property Name="isPayer" Type="bit" Nullable="false" />
+          <Property Name="idPayer" Type="int" />
+        </EntityType>
+        <EntityType Name="PM_Owners">
+          <Key>
+            <PropertyRef Name="idOwner" />
+          </Key>
+          <Property Name="idOwner" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idPortfolio" Type="int" Nullable="false" />
+          <Property Name="idCompany" Type="int" Nullable="false" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="PM_Portfolios">
+          <Key>
+            <PropertyRef Name="idPortfolio" />
+          </Key>
+          <Property Name="idPortfolio" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="codPortfolio" Type="varchar" MaxLength="3" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="cutoffDate" Type="datetime" />
+          <Property Name="weeklyLitigationReport" Type="bit" />
+          <Property Name="guaranteeManagement" Type="bit" />
+          <Property Name="registryNumber" Type="varchar" MaxLength="50" />
+          <Property Name="idUserAgent" Type="int" />
+          <Property Name="idCreditor" Type="int" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+          <Property Name="idPaymentsApplyConfig" Type="int" />
+          <Property Name="assignationCompany" Type="varchar" MaxLength="255" />
+          <Property Name="assignationNotary" Type="varchar" MaxLength="255" />
+          <Property Name="assignationDate" Type="datetime" />
+          <Property Name="assignationProtocolNumber" Type="int" />
+        </EntityType>
+        <EntityType Name="PM_Teams">
+          <Key>
+            <PropertyRef Name="idTeam" />
+          </Key>
+          <Property Name="idTeam" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idPortfolio" Type="int" Nullable="false" />
+          <Property Name="idUser" Type="int" Nullable="false" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="UM_Roles">
+          <Key>
+            <PropertyRef Name="idRole" />
+          </Key>
+          <Property Name="idRole" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="type" Type="int" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ownerPortfolio" Type="bit" />
+          <Property Name="collegiateNumber" Type="bit" />
+          <Property Name="idFunctionalResponsible" Type="int" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="UM_Users">
+          <Key>
+            <PropertyRef Name="idUser" />
+          </Key>
+          <Property Name="idUser" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="referenceCode" Type="varchar" MaxLength="25" />
+          <Property Name="idRol" Type="int" Nullable="false" />
+          <Property Name="typePerson" Type="int" />
+          <Property Name="typeUser" Type="int" />
+          <Property Name="idCompany" Type="int" />
+          <Property Name="name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="lastname1" Type="varchar" MaxLength="100" />
+          <Property Name="lastname2" Type="varchar" MaxLength="100" />
+          <Property Name="typeIdentityCard" Type="int" />
+          <Property Name="identityCard" Type="varchar" MaxLength="20" />
+          <Property Name="phone1" Type="varchar" MaxLength="20" />
+          <Property Name="phone2" Type="varchar" MaxLength="20" />
+          <Property Name="fax" Type="varchar" MaxLength="20" />
+          <Property Name="mail" Type="varchar" MaxLength="255" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="idTown" Type="int" />
+          <Property Name="idProvince" Type="int" />
+          <Property Name="idCountry" Type="int" />
+          <Property Name="idRoadType" Type="int" />
+          <Property Name="zipCode" Type="varchar" MaxLength="20" />
+          <Property Name="collegiateNumber" Type="varchar" MaxLength="50" />
+          <Property Name="idManager" Type="int" />
+          <Property Name="login" Type="varchar" MaxLength="100" />
+          <Property Name="password" Type="varchar" MaxLength="100" />
+          <Property Name="state" Type="bit" />
+          <Property Name="stateDate" Type="datetime" />
+          <Property Name="passwordDate" Type="datetime" />
+          <Property Name="passwordExpiry" Type="nchar" MaxLength="10" />
+          <Property Name="expiry" Type="bit" />
+          <Property Name="expiryDate" Type="datetime" />
+          <Property Name="dischargeIdUser" Type="int" />
+          <Property Name="dischargeDate" Type="datetime" />
+          <Property Name="modifiedIdUser" Type="int" />
+          <Property Name="modifiedDate" Type="datetime" />
+          <Property Name="commentary" Type="varchar" MaxLength="1000" />
+          <Property Name="locked" Type="bit" />
+          <Property Name="lockedDate" Type="datetime" />
+          <Property Name="remoteWorkEnabled" Type="bit" />
+          <Property Name="remoteWorkDays" Type="varchar" MaxLength="25" />
+        </EntityType>
+        <Association Name="FK_CM_CoM_Companies_UM_UsersDischarge">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="CM_CoM_Companies">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CM_CoM_Companies_UM_UsersModified">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="CM_CoM_Companies">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Owners_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="idCompany" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Owners_Portfolio">
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_Portfolios">
+              <PropertyRef Name="idPortfolio" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="idPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Owners_UM_Users_Discharge">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Owners_UM_Users_Modified">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Portfolios_UM_Users_DischargeUser">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Portfolios_UM_Users_ModifiedUser">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Teams_UM_Users_Discharge">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Teams" Type="Self.PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Teams_UM_Users_Modified">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Teams" Type="Self.PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Portfolios_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="idCreditor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Portfolios_Users">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="idUserAgent" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Roles_FunctionalResponsible">
+          <End Role="UM_Roles" Type="Self.UM_Roles" Multiplicity="0..1" />
+          <End Role="UM_Roles1" Type="Self.UM_Roles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Roles">
+              <PropertyRef Name="idRole" />
+            </Principal>
+            <Dependent Role="UM_Roles1">
+              <PropertyRef Name="idFunctionalResponsible" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Teams_Portfolio">
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="1" />
+          <End Role="PM_Teams" Type="Self.PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_Portfolios">
+              <PropertyRef Name="idPortfolio" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="idPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Teams_Users">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="1" />
+          <End Role="PM_Teams" Type="Self.PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="idUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="0..1" />
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="UM_Users">
+              <PropertyRef Name="idCompany" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Manager">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="UM_Users1" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="UM_Users1">
+              <PropertyRef Name="idManager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="UM_Roles" Type="Self.UM_Roles" Multiplicity="1" />
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Roles">
+              <PropertyRef Name="idRole" />
+            </Principal>
+            <Dependent Role="UM_Users">
+              <PropertyRef Name="idRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="kepler_ModelStoreContainer">
+          <EntitySet Name="CM_CoM_Companies" EntityType="Self.CM_CoM_Companies" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PM_Owners" EntityType="Self.PM_Owners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PM_Portfolios" EntityType="Self.PM_Portfolios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PM_Teams" EntityType="Self.PM_Teams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UM_Roles" EntityType="Self.UM_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UM_Users" EntityType="Self.UM_Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CM_CoM_Companies_UM_UsersDischarge" Association="Self.FK_CM_CoM_Companies_UM_UsersDischarge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CM_CoM_Companies_UM_UsersModified" Association="Self.FK_CM_CoM_Companies_UM_UsersModified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Owners_Companies" Association="Self.FK_Owners_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Owners_Portfolio" Association="Self.FK_Owners_Portfolio">
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Owners_UM_Users_Discharge" Association="Self.FK_PM_Owners_UM_Users_Discharge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Owners_UM_Users_Modified" Association="Self.FK_PM_Owners_UM_Users_Modified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Portfolios_UM_Users_DischargeUser" Association="Self.FK_PM_Portfolios_UM_Users_DischargeUser">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Portfolios_UM_Users_ModifiedUser" Association="Self.FK_PM_Portfolios_UM_Users_ModifiedUser">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Teams_UM_Users_Discharge" Association="Self.FK_PM_Teams_UM_Users_Discharge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Teams_UM_Users_Modified" Association="Self.FK_PM_Teams_UM_Users_Modified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Portfolios_Companies" Association="Self.FK_Portfolios_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Portfolios_Users" Association="Self.FK_Portfolios_Users">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Roles_FunctionalResponsible" Association="Self.FK_Roles_FunctionalResponsible">
+            <End Role="UM_Roles" EntitySet="UM_Roles" />
+            <End Role="UM_Roles1" EntitySet="UM_Roles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Teams_Portfolio" Association="Self.FK_Teams_Portfolio">
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Teams_Users" Association="Self.FK_Teams_Users">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Companies" Association="Self.FK_Users_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="UM_Users" EntitySet="UM_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Manager" Association="Self.FK_Users_Manager">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="UM_Users1" EntitySet="UM_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="UM_Roles" EntitySet="UM_Roles" />
+            <End Role="UM_Users" EntitySet="UM_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="kepler_Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CM_CoM_Companies">
+          <Key>
+            <PropertyRef Name="idCompany" />
+          </Key>
+          <Property Name="idCompany" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="businessName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cif" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="idEconomicActivity" Type="Int32" />
+          <Property Name="idRoadType" Type="Int32" />
+          <Property Name="streetAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="numberAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="floorAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="idCountry" Type="Int32" />
+          <Property Name="idProvince" Type="Int32" />
+          <Property Name="idTown" Type="Int32" />
+          <Property Name="zipCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="idTownBusinessRegistration" Type="Int32" />
+          <Property Name="idProvinceBusinessRegistration" Type="Int32" />
+          <Property Name="idCountryBusinessRegistration" Type="Int32" />
+          <Property Name="inscriptionBusinessRegistration" Type="String" MaxLength="500" FixedLength="true" Unicode="true" />
+          <Property Name="idBankAccount" Type="Int32" />
+          <Property Name="idNotary" Type="Int32" />
+          <Property Name="isPayer" Type="Boolean" Nullable="false" />
+          <Property Name="idPayer" Type="Int32" />
+          <NavigationProperty Name="UM_Users" Relationship="Self.FK_CM_CoM_Companies_UM_UsersDischarge" FromRole="CM_CoM_Companies" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users1" Relationship="Self.FK_CM_CoM_Companies_UM_UsersModified" FromRole="CM_CoM_Companies" ToRole="UM_Users" />
+          <NavigationProperty Name="PM_Owners" Relationship="Self.FK_Owners_Companies" FromRole="CM_CoM_Companies" ToRole="PM_Owners" />
+          <NavigationProperty Name="PM_Portfolios" Relationship="Self.FK_Portfolios_Companies" FromRole="CM_CoM_Companies" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="UM_Users2" Relationship="Self.FK_Users_Companies" FromRole="CM_CoM_Companies" ToRole="UM_Users" />
+        </EntityType>
+        <EntityType Name="PM_Owners">
+          <Key>
+            <PropertyRef Name="idOwner" />
+          </Key>
+          <Property Name="idOwner" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="idCompany" Type="Int32" Nullable="false" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CM_CoM_Companies" Relationship="Self.FK_Owners_Companies" FromRole="PM_Owners" ToRole="CM_CoM_Companies" />
+          <NavigationProperty Name="PM_Portfolios" Relationship="Self.FK_Owners_Portfolio" FromRole="PM_Owners" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="UM_Users" Relationship="Self.FK_PM_Owners_UM_Users_Discharge" FromRole="PM_Owners" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users1" Relationship="Self.FK_PM_Owners_UM_Users_Modified" FromRole="PM_Owners" ToRole="UM_Users" />
+        </EntityType>
+        <EntityType Name="PM_Portfolios">
+          <Key>
+            <PropertyRef Name="idPortfolio" />
+          </Key>
+          <Property Name="idPortfolio" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="codPortfolio" Type="String" MaxLength="3" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cutoffDate" Type="DateTime" Precision="3" />
+          <Property Name="weeklyLitigationReport" Type="Boolean" />
+          <Property Name="guaranteeManagement" Type="Boolean" />
+          <Property Name="registryNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="idUserAgent" Type="Int32" />
+          <Property Name="idCreditor" Type="Int32" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="idPaymentsApplyConfig" Type="Int32" />
+          <Property Name="assignationCompany" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="assignationNotary" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="assignationDate" Type="DateTime" Precision="3" />
+          <Property Name="assignationProtocolNumber" Type="Int32" />
+          <NavigationProperty Name="CM_CoM_Companies" Relationship="Self.FK_Portfolios_Companies" FromRole="PM_Portfolios" ToRole="CM_CoM_Companies" />
+          <NavigationProperty Name="PM_Owners" Relationship="Self.FK_Owners_Portfolio" FromRole="PM_Portfolios" ToRole="PM_Owners" />
+          <NavigationProperty Name="UM_Users" Relationship="Self.FK_PM_Portfolios_UM_Users_DischargeUser" FromRole="PM_Portfolios" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users1" Relationship="Self.FK_PM_Portfolios_UM_Users_ModifiedUser" FromRole="PM_Portfolios" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users2" Relationship="Self.FK_Portfolios_Users" FromRole="PM_Portfolios" ToRole="UM_Users" />
+          <NavigationProperty Name="PM_Teams" Relationship="kepler_Model.FK_Teams_Portfolio" FromRole="PM_Portfolios" ToRole="PM_Teams" />
+        </EntityType>
+        <EntityType Name="UM_Roles">
+          <Key>
+            <PropertyRef Name="idRole" />
+          </Key>
+          <Property Name="idRole" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="type" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ownerPortfolio" Type="Boolean" />
+          <Property Name="collegiateNumber" Type="Boolean" />
+          <Property Name="idFunctionalResponsible" Type="Int32" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="UM_Roles1" Relationship="Self.FK_Roles_FunctionalResponsible" FromRole="UM_Roles" ToRole="UM_Roles1" />
+          <NavigationProperty Name="UM_Roles2" Relationship="Self.FK_Roles_FunctionalResponsible" FromRole="UM_Roles1" ToRole="UM_Roles" />
+          <NavigationProperty Name="UM_Users" Relationship="Self.FK_Users_Roles" FromRole="UM_Roles" ToRole="UM_Users" />
+        </EntityType>
+        <EntityType Name="UM_Users">
+          <Key>
+            <PropertyRef Name="idUser" />
+          </Key>
+          <Property Name="idUser" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="referenceCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="idRol" Type="Int32" Nullable="false" />
+          <Property Name="typePerson" Type="Int32" />
+          <Property Name="typeUser" Type="Int32" />
+          <Property Name="idCompany" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="lastname1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="lastname2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="typeIdentityCard" Type="Int32" />
+          <Property Name="identityCard" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="phone1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="phone2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="fax" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="mail" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="idTown" Type="Int32" />
+          <Property Name="idProvince" Type="Int32" />
+          <Property Name="idCountry" Type="Int32" />
+          <Property Name="idRoadType" Type="Int32" />
+          <Property Name="zipCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="collegiateNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="idManager" Type="Int32" />
+          <Property Name="login" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="state" Type="Boolean" />
+          <Property Name="stateDate" Type="DateTime" Precision="3" />
+          <Property Name="passwordDate" Type="DateTime" Precision="3" />
+          <Property Name="passwordExpiry" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="expiry" Type="Boolean" />
+          <Property Name="expiryDate" Type="DateTime" Precision="3" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="commentary" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="locked" Type="Boolean" />
+          <Property Name="lockedDate" Type="DateTime" Precision="3" />
+          <Property Name="remoteWorkEnabled" Type="Boolean" />
+          <Property Name="remoteWorkDays" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CM_CoM_Companies" Relationship="Self.FK_CM_CoM_Companies_UM_UsersDischarge" FromRole="UM_Users" ToRole="CM_CoM_Companies" />
+          <NavigationProperty Name="CM_CoM_Companies1" Relationship="Self.FK_CM_CoM_Companies_UM_UsersModified" FromRole="UM_Users" ToRole="CM_CoM_Companies" />
+          <NavigationProperty Name="CM_CoM_Companies2" Relationship="Self.FK_Users_Companies" FromRole="UM_Users" ToRole="CM_CoM_Companies" />
+          <NavigationProperty Name="PM_Owners" Relationship="Self.FK_PM_Owners_UM_Users_Discharge" FromRole="UM_Users" ToRole="PM_Owners" />
+          <NavigationProperty Name="PM_Owners1" Relationship="Self.FK_PM_Owners_UM_Users_Modified" FromRole="UM_Users" ToRole="PM_Owners" />
+          <NavigationProperty Name="PM_Portfolios" Relationship="Self.FK_PM_Portfolios_UM_Users_DischargeUser" FromRole="UM_Users" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="PM_Portfolios1" Relationship="Self.FK_PM_Portfolios_UM_Users_ModifiedUser" FromRole="UM_Users" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="PM_Portfolios2" Relationship="Self.FK_Portfolios_Users" FromRole="UM_Users" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="UM_Roles" Relationship="Self.FK_Users_Roles" FromRole="UM_Users" ToRole="UM_Roles" />
+          <NavigationProperty Name="UM_Users1" Relationship="Self.FK_Users_Manager" FromRole="UM_Users" ToRole="UM_Users1" />
+          <NavigationProperty Name="UM_Users2" Relationship="Self.FK_Users_Manager" FromRole="UM_Users1" ToRole="UM_Users" />
+          <NavigationProperty Name="PM_Teams" Relationship="kepler_Model.FK_PM_Teams_UM_Users_Discharge" FromRole="UM_Users" ToRole="PM_Teams" />
+          <NavigationProperty Name="PM_Teams1" Relationship="kepler_Model.FK_PM_Teams_UM_Users_Modified" FromRole="UM_Users" ToRole="PM_Teams" />
+          <NavigationProperty Name="PM_Teams2" Relationship="kepler_Model.FK_Teams_Users" FromRole="UM_Users" ToRole="PM_Teams" />
+        </EntityType>
+        <Association Name="FK_CM_CoM_Companies_UM_UsersDischarge">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="CM_CoM_Companies">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CM_CoM_Companies_UM_UsersModified">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="CM_CoM_Companies">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Owners_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="idCompany" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Portfolios_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="idCreditor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Companies">
+          <End Role="CM_CoM_Companies" Type="Self.CM_CoM_Companies" Multiplicity="0..1" />
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CM_CoM_Companies">
+              <PropertyRef Name="idCompany" />
+            </Principal>
+            <Dependent Role="UM_Users">
+              <PropertyRef Name="idCompany" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Owners_Portfolio">
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_Portfolios">
+              <PropertyRef Name="idPortfolio" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="idPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Owners_UM_Users_Discharge">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Owners_UM_Users_Modified">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Owners" Type="Self.PM_Owners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Owners">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Portfolios_UM_Users_DischargeUser">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Portfolios_UM_Users_ModifiedUser">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Portfolios_Users">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="PM_Portfolios" Type="Self.PM_Portfolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Portfolios">
+              <PropertyRef Name="idUserAgent" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Roles_FunctionalResponsible">
+          <End Role="UM_Roles" Type="Self.UM_Roles" Multiplicity="0..1" />
+          <End Role="UM_Roles1" Type="Self.UM_Roles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Roles">
+              <PropertyRef Name="idRole" />
+            </Principal>
+            <Dependent Role="UM_Roles1">
+              <PropertyRef Name="idFunctionalResponsible" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="UM_Roles" Type="Self.UM_Roles" Multiplicity="1" />
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Roles">
+              <PropertyRef Name="idRole" />
+            </Principal>
+            <Dependent Role="UM_Users">
+              <PropertyRef Name="idRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Manager">
+          <End Role="UM_Users" Type="Self.UM_Users" Multiplicity="0..1" />
+          <End Role="UM_Users1" Type="Self.UM_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="UM_Users1">
+              <PropertyRef Name="idManager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="keplerEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CM_CoM_Companies" EntityType="Self.CM_CoM_Companies" />
+          <EntitySet Name="PM_Owners" EntityType="Self.PM_Owners" />
+          <EntitySet Name="PM_Portfolios" EntityType="Self.PM_Portfolios" />
+          <EntitySet Name="UM_Roles" EntityType="Self.UM_Roles" />
+          <EntitySet Name="UM_Users" EntityType="Self.UM_Users" />
+          <AssociationSet Name="FK_CM_CoM_Companies_UM_UsersDischarge" Association="Self.FK_CM_CoM_Companies_UM_UsersDischarge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CM_CoM_Companies_UM_UsersModified" Association="Self.FK_CM_CoM_Companies_UM_UsersModified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Owners_Companies" Association="Self.FK_Owners_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Portfolios_Companies" Association="Self.FK_Portfolios_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Companies" Association="Self.FK_Users_Companies">
+            <End Role="CM_CoM_Companies" EntitySet="CM_CoM_Companies" />
+            <End Role="UM_Users" EntitySet="UM_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Owners_Portfolio" Association="Self.FK_Owners_Portfolio">
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Owners_UM_Users_Discharge" Association="Self.FK_PM_Owners_UM_Users_Discharge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Owners_UM_Users_Modified" Association="Self.FK_PM_Owners_UM_Users_Modified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Owners" EntitySet="PM_Owners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Portfolios_UM_Users_DischargeUser" Association="Self.FK_PM_Portfolios_UM_Users_DischargeUser">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Portfolios_UM_Users_ModifiedUser" Association="Self.FK_PM_Portfolios_UM_Users_ModifiedUser">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Portfolios_Users" Association="Self.FK_Portfolios_Users">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Roles_FunctionalResponsible" Association="Self.FK_Roles_FunctionalResponsible">
+            <End Role="UM_Roles" EntitySet="UM_Roles" />
+            <End Role="UM_Roles1" EntitySet="UM_Roles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="UM_Roles" EntitySet="UM_Roles" />
+            <End Role="UM_Users" EntitySet="UM_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Manager" Association="Self.FK_Users_Manager">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="UM_Users1" EntitySet="UM_Users" />
+          </AssociationSet>
+          <EntitySet Name="PM_Teams" EntityType="kepler_Model.PM_Teams" />
+          <AssociationSet Name="FK_Teams_Portfolio" Association="kepler_Model.FK_Teams_Portfolio">
+            <End Role="PM_Portfolios" EntitySet="PM_Portfolios" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Teams_UM_Users_Discharge" Association="kepler_Model.FK_PM_Teams_UM_Users_Discharge">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PM_Teams_UM_Users_Modified" Association="kepler_Model.FK_PM_Teams_UM_Users_Modified">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Teams_Users" Association="kepler_Model.FK_Teams_Users">
+            <End Role="UM_Users" EntitySet="UM_Users" />
+            <End Role="PM_Teams" EntitySet="PM_Teams" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PM_Teams">
+          <Key>
+            <PropertyRef Name="idTeam" />
+          </Key>
+          <Property Name="idTeam" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="idUser" Type="Int32" Nullable="false" />
+          <Property Name="dischargeIdUser" Type="Int32" />
+          <Property Name="dischargeDate" Type="DateTime" Precision="3" />
+          <Property Name="modifiedIdUser" Type="Int32" />
+          <Property Name="modifiedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="PM_Portfolios" Relationship="kepler_Model.FK_Teams_Portfolio" FromRole="PM_Teams" ToRole="PM_Portfolios" />
+          <NavigationProperty Name="UM_Users" Relationship="kepler_Model.FK_PM_Teams_UM_Users_Discharge" FromRole="PM_Teams" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users1" Relationship="kepler_Model.FK_PM_Teams_UM_Users_Modified" FromRole="PM_Teams" ToRole="UM_Users" />
+          <NavigationProperty Name="UM_Users2" Relationship="kepler_Model.FK_Teams_Users" FromRole="PM_Teams" ToRole="UM_Users" />
+        </EntityType>
+        <Association Name="FK_Teams_Portfolio">
+          <End Type="kepler_Model.PM_Portfolios" Role="PM_Portfolios" Multiplicity="1" />
+          <End Type="kepler_Model.PM_Teams" Role="PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_Portfolios">
+              <PropertyRef Name="idPortfolio" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="idPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Teams_UM_Users_Discharge">
+          <End Type="kepler_Model.UM_Users" Role="UM_Users" Multiplicity="0..1" />
+          <End Type="kepler_Model.PM_Teams" Role="PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="dischargeIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PM_Teams_UM_Users_Modified">
+          <End Type="kepler_Model.UM_Users" Role="UM_Users" Multiplicity="0..1" />
+          <End Type="kepler_Model.PM_Teams" Role="PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="modifiedIdUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Teams_Users">
+          <End Type="kepler_Model.UM_Users" Role="UM_Users" Multiplicity="1" />
+          <End Type="kepler_Model.PM_Teams" Role="PM_Teams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UM_Users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="PM_Teams">
+              <PropertyRef Name="idUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="kepler_ModelStoreContainer" CdmEntityContainer="keplerEntities">
+          <EntitySetMapping Name="CM_CoM_Companies">
+            <EntityTypeMapping TypeName="kepler_Model.CM_CoM_Companies">
+              <MappingFragment StoreEntitySet="CM_CoM_Companies">
+                <ScalarProperty Name="idCompany" ColumnName="idCompany" />
+                <ScalarProperty Name="businessName" ColumnName="businessName" />
+                <ScalarProperty Name="cif" ColumnName="cif" />
+                <ScalarProperty Name="idEconomicActivity" ColumnName="idEconomicActivity" />
+                <ScalarProperty Name="idRoadType" ColumnName="idRoadType" />
+                <ScalarProperty Name="streetAddress" ColumnName="streetAddress" />
+                <ScalarProperty Name="numberAddress" ColumnName="numberAddress" />
+                <ScalarProperty Name="floorAddress" ColumnName="floorAddress" />
+                <ScalarProperty Name="idCountry" ColumnName="idCountry" />
+                <ScalarProperty Name="idProvince" ColumnName="idProvince" />
+                <ScalarProperty Name="idTown" ColumnName="idTown" />
+                <ScalarProperty Name="zipCode" ColumnName="zipCode" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+                <ScalarProperty Name="idTownBusinessRegistration" ColumnName="idTownBusinessRegistration" />
+                <ScalarProperty Name="idProvinceBusinessRegistration" ColumnName="idProvinceBusinessRegistration" />
+                <ScalarProperty Name="idCountryBusinessRegistration" ColumnName="idCountryBusinessRegistration" />
+                <ScalarProperty Name="inscriptionBusinessRegistration" ColumnName="inscriptionBusinessRegistration" />
+                <ScalarProperty Name="idBankAccount" ColumnName="idBankAccount" />
+                <ScalarProperty Name="idNotary" ColumnName="idNotary" />
+                <ScalarProperty Name="isPayer" ColumnName="isPayer" />
+                <ScalarProperty Name="idPayer" ColumnName="idPayer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_Owners">
+            <EntityTypeMapping TypeName="kepler_Model.PM_Owners">
+              <MappingFragment StoreEntitySet="PM_Owners">
+                <ScalarProperty Name="idOwner" ColumnName="idOwner" />
+                <ScalarProperty Name="idPortfolio" ColumnName="idPortfolio" />
+                <ScalarProperty Name="idCompany" ColumnName="idCompany" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_Portfolios">
+            <EntityTypeMapping TypeName="kepler_Model.PM_Portfolios">
+              <MappingFragment StoreEntitySet="PM_Portfolios">
+                <ScalarProperty Name="idPortfolio" ColumnName="idPortfolio" />
+                <ScalarProperty Name="codPortfolio" ColumnName="codPortfolio" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="cutoffDate" ColumnName="cutoffDate" />
+                <ScalarProperty Name="weeklyLitigationReport" ColumnName="weeklyLitigationReport" />
+                <ScalarProperty Name="guaranteeManagement" ColumnName="guaranteeManagement" />
+                <ScalarProperty Name="registryNumber" ColumnName="registryNumber" />
+                <ScalarProperty Name="idUserAgent" ColumnName="idUserAgent" />
+                <ScalarProperty Name="idCreditor" ColumnName="idCreditor" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+                <ScalarProperty Name="idPaymentsApplyConfig" ColumnName="idPaymentsApplyConfig" />
+                <ScalarProperty Name="assignationCompany" ColumnName="assignationCompany" />
+                <ScalarProperty Name="assignationNotary" ColumnName="assignationNotary" />
+                <ScalarProperty Name="assignationDate" ColumnName="assignationDate" />
+                <ScalarProperty Name="assignationProtocolNumber" ColumnName="assignationProtocolNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UM_Roles">
+            <EntityTypeMapping TypeName="kepler_Model.UM_Roles">
+              <MappingFragment StoreEntitySet="UM_Roles">
+                <ScalarProperty Name="idRole" ColumnName="idRole" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="ownerPortfolio" ColumnName="ownerPortfolio" />
+                <ScalarProperty Name="collegiateNumber" ColumnName="collegiateNumber" />
+                <ScalarProperty Name="idFunctionalResponsible" ColumnName="idFunctionalResponsible" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UM_Users">
+            <EntityTypeMapping TypeName="kepler_Model.UM_Users">
+              <MappingFragment StoreEntitySet="UM_Users">
+                <ScalarProperty Name="idUser" ColumnName="idUser" />
+                <ScalarProperty Name="referenceCode" ColumnName="referenceCode" />
+                <ScalarProperty Name="idRol" ColumnName="idRol" />
+                <ScalarProperty Name="typePerson" ColumnName="typePerson" />
+                <ScalarProperty Name="typeUser" ColumnName="typeUser" />
+                <ScalarProperty Name="idCompany" ColumnName="idCompany" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="lastname1" ColumnName="lastname1" />
+                <ScalarProperty Name="lastname2" ColumnName="lastname2" />
+                <ScalarProperty Name="typeIdentityCard" ColumnName="typeIdentityCard" />
+                <ScalarProperty Name="identityCard" ColumnName="identityCard" />
+                <ScalarProperty Name="phone1" ColumnName="phone1" />
+                <ScalarProperty Name="phone2" ColumnName="phone2" />
+                <ScalarProperty Name="fax" ColumnName="fax" />
+                <ScalarProperty Name="mail" ColumnName="mail" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="idTown" ColumnName="idTown" />
+                <ScalarProperty Name="idProvince" ColumnName="idProvince" />
+                <ScalarProperty Name="idCountry" ColumnName="idCountry" />
+                <ScalarProperty Name="idRoadType" ColumnName="idRoadType" />
+                <ScalarProperty Name="zipCode" ColumnName="zipCode" />
+                <ScalarProperty Name="collegiateNumber" ColumnName="collegiateNumber" />
+                <ScalarProperty Name="idManager" ColumnName="idManager" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="state" ColumnName="state" />
+                <ScalarProperty Name="stateDate" ColumnName="stateDate" />
+                <ScalarProperty Name="passwordDate" ColumnName="passwordDate" />
+                <ScalarProperty Name="passwordExpiry" ColumnName="passwordExpiry" />
+                <ScalarProperty Name="expiry" ColumnName="expiry" />
+                <ScalarProperty Name="expiryDate" ColumnName="expiryDate" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+                <ScalarProperty Name="commentary" ColumnName="commentary" />
+                <ScalarProperty Name="locked" ColumnName="locked" />
+                <ScalarProperty Name="lockedDate" ColumnName="lockedDate" />
+                <ScalarProperty Name="remoteWorkEnabled" ColumnName="remoteWorkEnabled" />
+                <ScalarProperty Name="remoteWorkDays" ColumnName="remoteWorkDays" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_Teams">
+            <EntityTypeMapping TypeName="kepler_Model.PM_Teams">
+              <MappingFragment StoreEntitySet="PM_Teams">
+                <ScalarProperty Name="modifiedDate" ColumnName="modifiedDate" />
+                <ScalarProperty Name="modifiedIdUser" ColumnName="modifiedIdUser" />
+                <ScalarProperty Name="dischargeDate" ColumnName="dischargeDate" />
+                <ScalarProperty Name="dischargeIdUser" ColumnName="dischargeIdUser" />
+                <ScalarProperty Name="idUser" ColumnName="idUser" />
+                <ScalarProperty Name="idPortfolio" ColumnName="idPortfolio" />
+                <ScalarProperty Name="idTeam" ColumnName="idTeam" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

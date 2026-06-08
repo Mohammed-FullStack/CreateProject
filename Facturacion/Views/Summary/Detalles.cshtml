@@ -1,0 +1,119 @@
+﻿@model BaseDatos.BusinessLogic.SummaryExtended
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Detalles</title>
+</head>
+<body>
+    <div>
+        <h4>SummaryExtended</h4>
+        <hr />
+        <div class=" col-md-3">
+            @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", @disabled = "disabled" } })
+        </div>
+        @*<dl class="dl-horizontal">
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Date)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Date)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Concepto)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Concepto)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Inversor)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Inversor)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Porfolio)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Porfolio)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.ProjectManager)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.ProjectManager)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Periodicity)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Periodicity)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.invoice)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.invoice)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.totalAmount)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.totalAmount)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.SECURED)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.SECURED)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.REO)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.REO)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.UNSECURED)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.UNSECURED)
+            </dd>
+
+        </dl>*@
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

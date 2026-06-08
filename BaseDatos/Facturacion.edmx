@@ -1,0 +1,1710 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="FacturacionModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Boarding">
+          <Key>
+            <PropertyRef Name="IdBoarding" />
+          </Key>
+          <Property Name="IdBoarding" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="IdProjectManager" Type="int" Nullable="false" />
+          <Property Name="idCategory" Type="int" Nullable="false" />
+          <Property Name="IdPeriodicity" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" />
+          <Property Name="Invoice" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalAmount" Type="int" />
+        </EntityType>
+        <EntityType Name="Catalog_Boarding">
+          <Key>
+            <PropertyRef Name="IdCatalog" />
+          </Key>
+          <Property Name="IdCatalog" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="IdProjectManager" Type="int" Nullable="false" />
+          <Property Name="idCategory" Type="int" Nullable="false" />
+          <Property Name="IdPeriodicity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Categorys">
+          <Key>
+            <PropertyRef Name="IdCategory" />
+          </Key>
+          <Property Name="IdCategory" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Category" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Inversores">
+          <Key>
+            <PropertyRef Name="IdInversor" />
+          </Key>
+          <Property Name="IdInversor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Inversor" Type="varchar" MaxLength="50" />
+          <Property Name="IdKepler" Type="int" />
+        </EntityType>
+        <EntityType Name="Liquidation">
+          <Key>
+            <PropertyRef Name="Id_Liquidation" />
+          </Key>
+          <Property Name="Id_Liquidation" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="IdProjectManager" Type="int" Nullable="false" />
+          <Property Name="idCategory" Type="int" Nullable="false" />
+          <Property Name="IdSubCategory" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" />
+          <Property Name="Invoice" Type="varchar" MaxLength="50" />
+          <Property Name="IdPeriodicity" Type="int" Nullable="false" />
+          <Property Name="Reference" Type="varchar" MaxLength="50" />
+          <Property Name="Base" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+          <Property Name="FeeEuro" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="Managment">
+          <Key>
+            <PropertyRef Name="IdManagment" />
+          </Key>
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" />
+          <Property Name="IdProjectManager" Type="int" Nullable="false" />
+          <Property Name="IdCategory" Type="int" Nullable="false" />
+          <Property Name="Date" Type="date" Nullable="false" />
+          <Property Name="Invoice" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdPeriodicity" Type="int" Nullable="false" />
+          <Property Name="Reference" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Base" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FeePorcentaje" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="IdManagment" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdTarifaMagnament" Type="int" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Menu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="50" />
+          <Property Name="Url" Type="varchar" MaxLength="50" />
+          <Property Name="IdFather" Type="int" />
+        </EntityType>
+        <EntityType Name="Periodicitys">
+          <Key>
+            <PropertyRef Name="IdPeriodicity" />
+          </Key>
+          <Property Name="IdPeriodicity" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Periodicity" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PortFolios">
+          <Key>
+            <PropertyRef Name="IdPortfolio" />
+          </Key>
+          <Property Name="IdPortfolio" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Porfolio" Type="varchar" MaxLength="50" />
+          <Property Name="IdInversor" Type="int" />
+        </EntityType>
+        <EntityType Name="ProjectManagers">
+          <Key>
+            <PropertyRef Name="IdProjectManager" />
+          </Key>
+          <Property Name="IdProjectManager" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProjectManager" Type="varchar" MaxLength="50" />
+          <Property Name="IdPortfolio" Type="int" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="IdRole" />
+          </Key>
+          <Property Name="IdRole" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Role" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Sub-Categogy">
+          <Key>
+            <PropertyRef Name="Id_Sub_Category" />
+          </Key>
+          <Property Name="Id_Sub_Category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="IdCategory" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Tarifa">
+          <Key>
+            <PropertyRef Name="IdTarifa" />
+          </Key>
+          <Property Name="IdTarifa" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TarifaName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdCategory" Type="int" />
+          <Property Name="IdSubCategory" Type="int" />
+        </EntityType>
+        <EntityType Name="Tarifa_Liquidation_Reo">
+          <Key>
+            <PropertyRef Name="Id_Tarifa_Liquidation_Reo" />
+          </Key>
+          <Property Name="Id_Tarifa_Liquidation_Reo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="Reference" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+          <Property Name="FeeEuro" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="Tarifa_Liquidation_Secured">
+          <Key>
+            <PropertyRef Name="IdTarifaLiquidationSecured" />
+          </Key>
+          <Property Name="IdTarifaLiquidationSecured" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="IdSubCategory" Type="int" Nullable="false" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+          <Property Name="Reference" Type="nvarchar" MaxLength="50" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FeeEuro" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="Tarifa_Liquidation_Unsecured">
+          <Key>
+            <PropertyRef Name="Id_Tarifa_Liquidation_Unsecured" />
+          </Key>
+          <Property Name="Id_Tarifa_Liquidation_Unsecured" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="Reference" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+          <Property Name="Tramo1" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Tramo2" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Tramo3" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TramoFee1" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TramoFee2" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TramoFee3" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TramoFee4" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TarifaManagment">
+          <Key>
+            <PropertyRef Name="IdTarifaMangment" />
+          </Key>
+          <Property Name="IdInversor" Type="int" Nullable="false" />
+          <Property Name="IdPortfolio" Type="int" Nullable="false" />
+          <Property Name="IdCategory" Type="int" Nullable="false" />
+          <Property Name="Base" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FeePorcentaje" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Reference" Type="varchar" MaxLength="50" />
+          <Property Name="IdTarifaMangment" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdTarifa" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdUser" />
+          </Key>
+          <Property Name="IdUser" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="usuario" Type="varchar" MaxLength="100" />
+          <Property Name="Password" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="UsuariosRoles">
+          <Key>
+            <PropertyRef Name="IdUsuarioRoles" />
+          </Key>
+          <Property Name="IdUsuarioRoles" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role" Type="int" Nullable="false" />
+          <Property Name="usuario" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Boarding_Categorys1">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="1" />
+          <End Role="Boarding" Type="Self.Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Boarding">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boarding_Periodicitys1">
+          <End Role="Periodicitys" Type="Self.Periodicitys" Multiplicity="1" />
+          <End Role="Boarding" Type="Self.Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Boarding">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Catalog_Boarding">
+          <End Role="Catalog_Boarding" Type="Self.Catalog_Boarding" Multiplicity="1" />
+          <End Role="Catalog_Boarding1" Type="Self.Catalog_Boarding" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Catalog_Boarding">
+              <PropertyRef Name="IdCatalog" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding1">
+              <PropertyRef Name="IdCatalog" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="1" />
+          <End Role="Catalog_Boarding" Type="Self.Catalog_Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Periodicitys">
+          <End Role="Periodicitys" Type="Self.Periodicitys" Multiplicity="1" />
+          <End Role="Catalog_Boarding" Type="Self.Catalog_Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inversores_Inversores">
+          <End Role="Inversores" Type="Self.Inversores" Multiplicity="1" />
+          <End Role="Inversores1" Type="Self.Inversores" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Inversores">
+              <PropertyRef Name="IdInversor" />
+            </Principal>
+            <Dependent Role="Inversores1">
+              <PropertyRef Name="IdInversor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="1" />
+          <End Role="Liquidation" Type="Self.Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Periodicitys">
+          <End Role="Periodicitys" Type="Self.Periodicitys" Multiplicity="1" />
+          <End Role="Liquidation" Type="Self.Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Tarifa">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="Liquidation" Type="Self.Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="1" />
+          <End Role="Managment" Type="Self.Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Managment">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="Managment" Type="Self.Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Periodicitys">
+          <End Role="Periodicitys" Type="Self.Periodicitys" Multiplicity="1" />
+          <End Role="Managment" Type="Self.Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Menu_Menu">
+          <End Role="Menu" Type="Self.Menu" Multiplicity="0..1" />
+          <End Role="Menu1" Type="Self.Menu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Menu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Menu1">
+              <PropertyRef Name="IdFather" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PortFolios_Inversores">
+          <End Role="Inversores" Type="Self.Inversores" Multiplicity="0..1" />
+          <End Role="PortFolios" Type="Self.PortFolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inversores">
+              <PropertyRef Name="IdInversor" />
+            </Principal>
+            <Dependent Role="PortFolios">
+              <PropertyRef Name="IdInversor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProjectManagers_PortFolios">
+          <End Role="PortFolios" Type="Self.PortFolios" Multiplicity="0..1" />
+          <End Role="ProjectManagers" Type="Self.ProjectManagers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PortFolios">
+              <PropertyRef Name="IdPortfolio" />
+            </Principal>
+            <Dependent Role="ProjectManagers">
+              <PropertyRef Name="IdPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sub-Categogy_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="0..1" />
+          <End Role="Sub-Categogy" Type="Self.Sub-Categogy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Sub-Categogy">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="0..1" />
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Tarifa">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Reo_Tarifa">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="Tarifa_Liquidation_Reo" Type="Self.Tarifa_Liquidation_Reo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Reo">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Secured_Sub-Categogy">
+          <End Role="Sub-Categogy" Type="Self.Sub-Categogy" Multiplicity="1" />
+          <End Role="Tarifa_Liquidation_Secured" Type="Self.Tarifa_Liquidation_Secured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sub-Categogy">
+              <PropertyRef Name="Id_Sub_Category" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Secured">
+              <PropertyRef Name="IdSubCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Secured_Tarifa">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="Tarifa_Liquidation_Secured" Type="Self.Tarifa_Liquidation_Secured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Secured">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Unsecured_Tarifa">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="Tarifa_Liquidation_Unsecured" Type="Self.Tarifa_Liquidation_Unsecured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Unsecured">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Sub-Categogy">
+          <End Role="Sub-Categogy" Type="Self.Sub-Categogy" Multiplicity="0..1" />
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sub-Categogy">
+              <PropertyRef Name="Id_Sub_Category" />
+            </Principal>
+            <Dependent Role="Tarifa">
+              <PropertyRef Name="IdSubCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_Categorys">
+          <End Role="Categorys" Type="Self.Categorys" Multiplicity="1" />
+          <End Role="TarifaManagment" Type="Self.TarifaManagment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="TarifaManagment">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_Tarifa">
+          <End Role="Tarifa" Type="Self.Tarifa" Multiplicity="1" />
+          <End Role="TarifaManagment" Type="Self.TarifaManagment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="TarifaManagment">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_TarifaManagment">
+          <End Role="TarifaManagment" Type="Self.TarifaManagment" Multiplicity="1" />
+          <End Role="TarifaManagment1" Type="Self.TarifaManagment" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="TarifaManagment">
+              <PropertyRef Name="IdTarifaMangment" />
+            </Principal>
+            <Dependent Role="TarifaManagment1">
+              <PropertyRef Name="IdTarifaMangment" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsuariosRoles_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="UsuariosRoles" Type="Self.UsuariosRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="IdRole" />
+            </Principal>
+            <Dependent Role="UsuariosRoles">
+              <PropertyRef Name="role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsuariosRoles_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="UsuariosRoles" Type="Self.UsuariosRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUser" />
+            </Principal>
+            <Dependent Role="UsuariosRoles">
+              <PropertyRef Name="usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="SP_GetSummaryFacturacion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="FacturacionModelStoreContainer">
+          <EntitySet Name="Boarding" EntityType="Self.Boarding" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Catalog_Boarding" EntityType="Self.Catalog_Boarding" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Categorys" EntityType="Self.Categorys" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inversores" EntityType="Self.Inversores" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Liquidation" EntityType="Self.Liquidation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Managment" EntityType="Self.Managment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Menu" EntityType="Self.Menu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Periodicitys" EntityType="Self.Periodicitys" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PortFolios" EntityType="Self.PortFolios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProjectManagers" EntityType="Self.ProjectManagers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sub-Categogy" EntityType="Self.Sub-Categogy" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarifa" EntityType="Self.Tarifa" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarifa_Liquidation_Reo" EntityType="Self.Tarifa_Liquidation_Reo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarifa_Liquidation_Secured" EntityType="Self.Tarifa_Liquidation_Secured" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarifa_Liquidation_Unsecured" EntityType="Self.Tarifa_Liquidation_Unsecured" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TarifaManagment" EntityType="Self.TarifaManagment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuarios" EntityType="Self.Usuarios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsuariosRoles" EntityType="Self.UsuariosRoles" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Boarding_Categorys1" Association="Self.FK_Boarding_Categorys1">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Boarding" EntitySet="Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boarding_Periodicitys1" Association="Self.FK_Boarding_Periodicitys1">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Boarding" EntitySet="Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Catalog_Boarding" Association="Self.FK_Catalog_Boarding_Catalog_Boarding">
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+            <End Role="Catalog_Boarding1" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Categorys" Association="Self.FK_Catalog_Boarding_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Periodicitys" Association="Self.FK_Catalog_Boarding_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inversores_Inversores" Association="Self.FK_Inversores_Inversores">
+            <End Role="Inversores" EntitySet="Inversores" />
+            <End Role="Inversores1" EntitySet="Inversores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Categorys" Association="Self.FK_Liquidation_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Periodicitys" Association="Self.FK_Liquidation_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Tarifa" Association="Self.FK_Liquidation_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Categorys" Association="Self.FK_Managment_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Managment" Association="Self.FK_Managment_Managment">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Periodicitys" Association="Self.FK_Managment_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Menu_Menu" Association="Self.FK_Menu_Menu">
+            <End Role="Menu" EntitySet="Menu" />
+            <End Role="Menu1" EntitySet="Menu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PortFolios_Inversores" Association="Self.FK_PortFolios_Inversores">
+            <End Role="Inversores" EntitySet="Inversores" />
+            <End Role="PortFolios" EntitySet="PortFolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProjectManagers_PortFolios" Association="Self.FK_ProjectManagers_PortFolios">
+            <End Role="PortFolios" EntitySet="PortFolios" />
+            <End Role="ProjectManagers" EntitySet="ProjectManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sub-Categogy_Categorys" Association="Self.FK_Sub-Categogy_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Sub-Categogy" EntitySet="Sub-Categogy" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Categorys" Association="Self.FK_Tarifa_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Tarifa" EntitySet="Tarifa" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Reo_Tarifa" Association="Self.FK_Tarifa_Liquidation_Reo_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Reo" EntitySet="Tarifa_Liquidation_Reo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Secured_Sub-Categogy" Association="Self.FK_Tarifa_Liquidation_Secured_Sub-Categogy">
+            <End Role="Sub-Categogy" EntitySet="Sub-Categogy" />
+            <End Role="Tarifa_Liquidation_Secured" EntitySet="Tarifa_Liquidation_Secured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Secured_Tarifa" Association="Self.FK_Tarifa_Liquidation_Secured_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Secured" EntitySet="Tarifa_Liquidation_Secured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Unsecured_Tarifa" Association="Self.FK_Tarifa_Liquidation_Unsecured_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Unsecured" EntitySet="Tarifa_Liquidation_Unsecured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Sub-Categogy" Association="Self.FK_Tarifa_Sub-Categogy">
+            <End Role="Sub-Categogy" EntitySet="Sub-Categogy" />
+            <End Role="Tarifa" EntitySet="Tarifa" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_Categorys" Association="Self.FK_TarifaManagment_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_Tarifa" Association="Self.FK_TarifaManagment_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_TarifaManagment" Association="Self.FK_TarifaManagment_TarifaManagment">
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+            <End Role="TarifaManagment1" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsuariosRoles_Roles" Association="Self.FK_UsuariosRoles_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="UsuariosRoles" EntitySet="UsuariosRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsuariosRoles_Usuarios" Association="Self.FK_UsuariosRoles_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="UsuariosRoles" EntitySet="UsuariosRoles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FacturacionModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="FacturacionEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Boarding" EntityType="FacturacionModel.Boarding" />
+          <EntitySet Name="Catalog_Boarding" EntityType="FacturacionModel.Catalog_Boarding" />
+          <EntitySet Name="Categorys" EntityType="FacturacionModel.Categorys" />
+          <EntitySet Name="Inversores" EntityType="FacturacionModel.Inversores" />
+          <EntitySet Name="Liquidation" EntityType="FacturacionModel.Liquidation" />
+          <EntitySet Name="Managment" EntityType="FacturacionModel.Managment" />
+          <EntitySet Name="Menu" EntityType="FacturacionModel.Menu" />
+          <EntitySet Name="Periodicitys" EntityType="FacturacionModel.Periodicitys" />
+          <EntitySet Name="PortFolios" EntityType="FacturacionModel.PortFolios" />
+          <EntitySet Name="ProjectManagers" EntityType="FacturacionModel.ProjectManagers" />
+          <EntitySet Name="Roles" EntityType="FacturacionModel.Roles" />
+          <EntitySet Name="Sub_Categogy" EntityType="FacturacionModel.Sub_Categogy" />
+          <EntitySet Name="Tarifa" EntityType="FacturacionModel.Tarifa" />
+          <EntitySet Name="Tarifa_Liquidation_Reo" EntityType="FacturacionModel.Tarifa_Liquidation_Reo" />
+          <EntitySet Name="Tarifa_Liquidation_Unsecured" EntityType="FacturacionModel.Tarifa_Liquidation_Unsecured" />
+          <EntitySet Name="TarifaManagment" EntityType="FacturacionModel.TarifaManagment" />
+          <EntitySet Name="Usuarios" EntityType="FacturacionModel.Usuarios" />
+          <EntitySet Name="UsuariosRoles" EntityType="FacturacionModel.UsuariosRoles" />
+          <AssociationSet Name="FK_Boarding_Categorys1" Association="FacturacionModel.FK_Boarding_Categorys1">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Boarding" EntitySet="Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boarding_Periodicitys1" Association="FacturacionModel.FK_Boarding_Periodicitys1">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Boarding" EntitySet="Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Catalog_Boarding" Association="FacturacionModel.FK_Catalog_Boarding_Catalog_Boarding">
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+            <End Role="Catalog_Boarding1" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Categorys" Association="FacturacionModel.FK_Catalog_Boarding_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Catalog_Boarding_Periodicitys" Association="FacturacionModel.FK_Catalog_Boarding_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Catalog_Boarding" EntitySet="Catalog_Boarding" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Categorys" Association="FacturacionModel.FK_Liquidation_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Categorys" Association="FacturacionModel.FK_Managment_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_Categorys" Association="FacturacionModel.FK_TarifaManagment_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inversores_Inversores" Association="FacturacionModel.FK_Inversores_Inversores">
+            <End Role="Inversores" EntitySet="Inversores" />
+            <End Role="Inversores1" EntitySet="Inversores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PortFolios_Inversores" Association="FacturacionModel.FK_PortFolios_Inversores">
+            <End Role="Inversores" EntitySet="Inversores" />
+            <End Role="PortFolios" EntitySet="PortFolios" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Periodicitys" Association="FacturacionModel.FK_Liquidation_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Sub_Categogy" Association="FacturacionModel.FK_Liquidation_Sub_Categogy">
+            <End Role="Sub_Categogy" EntitySet="Sub_Categogy" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Liquidation_Tarifa" Association="FacturacionModel.FK_Liquidation_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Liquidation" EntitySet="Liquidation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Managment" Association="FacturacionModel.FK_Managment_Managment">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managment_Periodicitys" Association="FacturacionModel.FK_Managment_Periodicitys">
+            <End Role="Periodicitys" EntitySet="Periodicitys" />
+            <End Role="Managment" EntitySet="Managment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Menu_Menu" Association="FacturacionModel.FK_Menu_Menu">
+            <End Role="Menu" EntitySet="Menu" />
+            <End Role="Menu1" EntitySet="Menu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProjectManagers_PortFolios" Association="FacturacionModel.FK_ProjectManagers_PortFolios">
+            <End Role="PortFolios" EntitySet="PortFolios" />
+            <End Role="ProjectManagers" EntitySet="ProjectManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsuariosRoles_Roles" Association="FacturacionModel.FK_UsuariosRoles_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="UsuariosRoles" EntitySet="UsuariosRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Reo_Tarifa" Association="FacturacionModel.FK_Tarifa_Liquidation_Reo_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Reo" EntitySet="Tarifa_Liquidation_Reo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Unsecured_Tarifa" Association="FacturacionModel.FK_Tarifa_Liquidation_Unsecured_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Unsecured" EntitySet="Tarifa_Liquidation_Unsecured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_Tarifa" Association="FacturacionModel.FK_TarifaManagment_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TarifaManagment_TarifaManagment" Association="FacturacionModel.FK_TarifaManagment_TarifaManagment">
+            <End Role="TarifaManagment" EntitySet="TarifaManagment" />
+            <End Role="TarifaManagment1" EntitySet="TarifaManagment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsuariosRoles_Usuarios" Association="FacturacionModel.FK_UsuariosRoles_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="UsuariosRoles" EntitySet="UsuariosRoles" />
+          </AssociationSet>
+          <FunctionImport Name="SP_GetSummaryFacturacion" ReturnType="Collection(FacturacionModel.SP_GetSummaryFacturacion_Result)" />
+          <AssociationSet Name="FK_Tarifa_Categorys" Association="FacturacionModel.FK_Tarifa_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Tarifa" EntitySet="Tarifa" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sub_Categogy_Categorys" Association="FacturacionModel.FK_Sub_Categogy_Categorys">
+            <End Role="Categorys" EntitySet="Categorys" />
+            <End Role="Sub_Categogy" EntitySet="Sub_Categogy" />
+          </AssociationSet>
+          <EntitySet Name="Tarifa_Liquidation_Secured" EntityType="FacturacionModel.Tarifa_Liquidation_Secured" />
+          <AssociationSet Name="FK_Tarifa_Liquidation_Secured_Tarifa" Association="FacturacionModel.FK_Tarifa_Liquidation_Secured_Tarifa">
+            <End Role="Tarifa" EntitySet="Tarifa" />
+            <End Role="Tarifa_Liquidation_Secured" EntitySet="Tarifa_Liquidation_Secured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Liquidation_Secured_Sub_Categogy" Association="FacturacionModel.FK_Tarifa_Liquidation_Secured_Sub_Categogy">
+            <End Role="Sub_Categogy" EntitySet="Sub_Categogy" />
+            <End Role="Tarifa_Liquidation_Secured" EntitySet="Tarifa_Liquidation_Secured" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarifa_Sub_Categogy" Association="FacturacionModel.FK_Tarifa_Sub_Categogy">
+            <End Role="Sub_Categogy" EntitySet="Sub_Categogy" />
+            <End Role="Tarifa" EntitySet="Tarifa" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Boarding">
+          <Key>
+            <PropertyRef Name="IdBoarding" />
+          </Key>
+          <Property Name="IdBoarding" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="IdProjectManager" Type="Int32" Nullable="false" />
+          <Property Name="idCategory" Type="Int32" Nullable="false" />
+          <Property Name="IdPeriodicity" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <Property Name="Invoice" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAmount" Type="Int32" />
+          <NavigationProperty Name="Categorys" Relationship="FacturacionModel.FK_Boarding_Categorys1" FromRole="Boarding" ToRole="Categorys" />
+          <NavigationProperty Name="Periodicitys" Relationship="FacturacionModel.FK_Boarding_Periodicitys1" FromRole="Boarding" ToRole="Periodicitys" />
+        </EntityType>
+        <EntityType Name="Catalog_Boarding">
+          <Key>
+            <PropertyRef Name="IdCatalog" />
+          </Key>
+          <Property Name="IdCatalog" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="IdProjectManager" Type="Int32" Nullable="false" />
+          <Property Name="idCategory" Type="Int32" Nullable="false" />
+          <Property Name="IdPeriodicity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Catalog_Boarding1" Relationship="FacturacionModel.FK_Catalog_Boarding_Catalog_Boarding" FromRole="Catalog_Boarding" ToRole="Catalog_Boarding1" />
+          <NavigationProperty Name="Catalog_Boarding2" Relationship="FacturacionModel.FK_Catalog_Boarding_Catalog_Boarding" FromRole="Catalog_Boarding1" ToRole="Catalog_Boarding" />
+          <NavigationProperty Name="Categorys" Relationship="FacturacionModel.FK_Catalog_Boarding_Categorys" FromRole="Catalog_Boarding" ToRole="Categorys" />
+          <NavigationProperty Name="Periodicitys" Relationship="FacturacionModel.FK_Catalog_Boarding_Periodicitys" FromRole="Catalog_Boarding" ToRole="Periodicitys" />
+        </EntityType>
+        <EntityType Name="Categorys">
+          <Key>
+            <PropertyRef Name="IdCategory" />
+          </Key>
+          <Property Name="IdCategory" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Boarding" Relationship="FacturacionModel.FK_Boarding_Categorys1" FromRole="Categorys" ToRole="Boarding" />
+          <NavigationProperty Name="Catalog_Boarding" Relationship="FacturacionModel.FK_Catalog_Boarding_Categorys" FromRole="Categorys" ToRole="Catalog_Boarding" />
+          <NavigationProperty Name="Liquidation" Relationship="FacturacionModel.FK_Liquidation_Categorys" FromRole="Categorys" ToRole="Liquidation" />
+          <NavigationProperty Name="Managment" Relationship="FacturacionModel.FK_Managment_Categorys" FromRole="Categorys" ToRole="Managment" />
+          <NavigationProperty Name="TarifaManagment" Relationship="FacturacionModel.FK_TarifaManagment_Categorys" FromRole="Categorys" ToRole="TarifaManagment" />
+          <NavigationProperty Name="Tarifas" Relationship="FacturacionModel.FK_Tarifa_Categorys" FromRole="Categorys" ToRole="Tarifa" />
+          <NavigationProperty Name="Sub_Categogy" Relationship="FacturacionModel.FK_Sub_Categogy_Categorys" FromRole="Categorys" ToRole="Sub_Categogy" />
+        </EntityType>
+        <EntityType Name="Inversores">
+          <Key>
+            <PropertyRef Name="IdInversor" />
+          </Key>
+          <Property Name="IdInversor" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Inversor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdKepler" Type="Int32" />
+          <NavigationProperty Name="Inversores1" Relationship="FacturacionModel.FK_Inversores_Inversores" FromRole="Inversores" ToRole="Inversores1" />
+          <NavigationProperty Name="Inversores2" Relationship="FacturacionModel.FK_Inversores_Inversores" FromRole="Inversores1" ToRole="Inversores" />
+          <NavigationProperty Name="PortFolios" Relationship="FacturacionModel.FK_PortFolios_Inversores" FromRole="Inversores" ToRole="PortFolios" />
+        </EntityType>
+        <EntityType Name="Liquidation">
+          <Key>
+            <PropertyRef Name="Id_Liquidation" />
+          </Key>
+          <Property Name="Id_Liquidation" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="IdProjectManager" Type="Int32" Nullable="false" />
+          <Property Name="idCategory" Type="Int32" Nullable="false" />
+          <Property Name="IdSubCategory" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <Property Name="Invoice" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdPeriodicity" Type="Int32" Nullable="false" />
+          <Property Name="Reference" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Base" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <Property Name="FeeEuro" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Categorys" Relationship="FacturacionModel.FK_Liquidation_Categorys" FromRole="Liquidation" ToRole="Categorys" />
+          <NavigationProperty Name="Periodicitys" Relationship="FacturacionModel.FK_Liquidation_Periodicitys" FromRole="Liquidation" ToRole="Periodicitys" />
+          <NavigationProperty Name="Sub_Categogy" Relationship="FacturacionModel.FK_Liquidation_Sub_Categogy" FromRole="Liquidation" ToRole="Sub_Categogy" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_Liquidation_Tarifa" FromRole="Liquidation" ToRole="Tarifa" />
+        </EntityType>
+        <EntityType Name="Managment">
+          <Key>
+            <PropertyRef Name="IdManagment" />
+          </Key>
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" />
+          <Property Name="IdProjectManager" Type="Int32" Nullable="false" />
+          <Property Name="IdCategory" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Invoice" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IdPeriodicity" Type="Int32" Nullable="false" />
+          <Property Name="Reference" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Base" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FeePorcentaje" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="IdManagment" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdTarifaMagnament" Type="Int32" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Categorys" Relationship="FacturacionModel.FK_Managment_Categorys" FromRole="Managment" ToRole="Categorys" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_Managment_Managment" FromRole="Managment" ToRole="Tarifa" />
+          <NavigationProperty Name="Periodicitys" Relationship="FacturacionModel.FK_Managment_Periodicitys" FromRole="Managment" ToRole="Periodicitys" />
+        </EntityType>
+        <EntityType Name="Menu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Url" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdFather" Type="Int32" />
+          <NavigationProperty Name="Menu1" Relationship="FacturacionModel.FK_Menu_Menu" FromRole="Menu" ToRole="Menu1" />
+          <NavigationProperty Name="Menu2" Relationship="FacturacionModel.FK_Menu_Menu" FromRole="Menu1" ToRole="Menu" />
+        </EntityType>
+        <EntityType Name="Periodicitys">
+          <Key>
+            <PropertyRef Name="IdPeriodicity" />
+          </Key>
+          <Property Name="IdPeriodicity" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Periodicity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Boarding" Relationship="FacturacionModel.FK_Boarding_Periodicitys1" FromRole="Periodicitys" ToRole="Boarding" />
+          <NavigationProperty Name="Catalog_Boarding" Relationship="FacturacionModel.FK_Catalog_Boarding_Periodicitys" FromRole="Periodicitys" ToRole="Catalog_Boarding" />
+          <NavigationProperty Name="Liquidation" Relationship="FacturacionModel.FK_Liquidation_Periodicitys" FromRole="Periodicitys" ToRole="Liquidation" />
+          <NavigationProperty Name="Managment" Relationship="FacturacionModel.FK_Managment_Periodicitys" FromRole="Periodicitys" ToRole="Managment" />
+        </EntityType>
+        <EntityType Name="PortFolios">
+          <Key>
+            <PropertyRef Name="IdPortfolio" />
+          </Key>
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Porfolio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdInversor" Type="Int32" />
+          <NavigationProperty Name="Inversores" Relationship="FacturacionModel.FK_PortFolios_Inversores" FromRole="PortFolios" ToRole="Inversores" />
+          <NavigationProperty Name="ProjectManagers" Relationship="FacturacionModel.FK_ProjectManagers_PortFolios" FromRole="PortFolios" ToRole="ProjectManagers" />
+        </EntityType>
+        <EntityType Name="ProjectManagers">
+          <Key>
+            <PropertyRef Name="IdProjectManager" />
+          </Key>
+          <Property Name="IdProjectManager" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectManager" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdPortfolio" Type="Int32" />
+          <NavigationProperty Name="PortFolios" Relationship="FacturacionModel.FK_ProjectManagers_PortFolios" FromRole="ProjectManagers" ToRole="PortFolios" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="IdRole" />
+          </Key>
+          <Property Name="IdRole" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="UsuariosRoles" Relationship="FacturacionModel.FK_UsuariosRoles_Roles" FromRole="Roles" ToRole="UsuariosRoles" />
+        </EntityType>
+        <EntityType Name="Sub_Categogy">
+          <Key>
+            <PropertyRef Name="Id_Sub_Category" />
+          </Key>
+          <Property Name="Id_Sub_Category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Liquidation" Relationship="FacturacionModel.FK_Liquidation_Sub_Categogy" FromRole="Sub_Categogy" ToRole="Liquidation" />
+          <Property Name="IdCategory" Type="Int32" />
+          <NavigationProperty Name="Category" Relationship="FacturacionModel.FK_Sub_Categogy_Categorys" FromRole="Sub_Categogy" ToRole="Categorys" />
+          <NavigationProperty Name="Tarifa_Liquidation_Secured" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Secured_Sub_Categogy" FromRole="Sub_Categogy" ToRole="Tarifa_Liquidation_Secured" />
+          <NavigationProperty Name="Tarifas" Relationship="FacturacionModel.FK_Tarifa_Sub_Categogy" FromRole="Sub_Categogy" ToRole="Tarifa" />
+        </EntityType>
+        <EntityType Name="Tarifa">
+          <Key>
+            <PropertyRef Name="IdTarifa" />
+          </Key>
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TarifaName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Liquidation" Relationship="FacturacionModel.FK_Liquidation_Tarifa" FromRole="Tarifa" ToRole="Liquidation" />
+          <NavigationProperty Name="Managment" Relationship="FacturacionModel.FK_Managment_Managment" FromRole="Tarifa" ToRole="Managment" />
+          <NavigationProperty Name="Tarifa_Liquidation_Reo" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Reo_Tarifa" FromRole="Tarifa" ToRole="Tarifa_Liquidation_Reo" />
+          <NavigationProperty Name="Tarifa_Liquidation_Unsecured" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Unsecured_Tarifa" FromRole="Tarifa" ToRole="Tarifa_Liquidation_Unsecured" />
+          <NavigationProperty Name="TarifaManagment" Relationship="FacturacionModel.FK_TarifaManagment_Tarifa" FromRole="Tarifa" ToRole="TarifaManagment" />
+          <Property Name="IdCategory" Type="Int32" />
+          <NavigationProperty Name="Category" Relationship="FacturacionModel.FK_Tarifa_Categorys" FromRole="Tarifa" ToRole="Categorys" />
+          <NavigationProperty Name="Tarifa_Liquidation_Secured" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Secured_Tarifa" FromRole="Tarifa" ToRole="Tarifa_Liquidation_Secured" />
+          <Property Name="IdSubCategory" Type="Int32" />
+          <NavigationProperty Name="Sub_Categogy" Relationship="FacturacionModel.FK_Tarifa_Sub_Categogy" FromRole="Tarifa" ToRole="Sub_Categogy" />
+        </EntityType>
+        <EntityType Name="Tarifa_Liquidation_Reo">
+          <Key>
+            <PropertyRef Name="Id_Tarifa_Liquidation_Reo" />
+          </Key>
+          <Property Name="Id_Tarifa_Liquidation_Reo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="Reference" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <Property Name="FeeEuro" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Reo_Tarifa" FromRole="Tarifa_Liquidation_Reo" ToRole="Tarifa" />
+        </EntityType>
+        <EntityType Name="Tarifa_Liquidation_Unsecured">
+          <Key>
+            <PropertyRef Name="Id_Tarifa_Liquidation_Unsecured" />
+          </Key>
+          <Property Name="Id_Tarifa_Liquidation_Unsecured" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="Reference" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <Property Name="Tramo1" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="Tramo2" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="Tramo3" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TramoFee1" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TramoFee2" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TramoFee3" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TramoFee4" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Unsecured_Tarifa" FromRole="Tarifa_Liquidation_Unsecured" ToRole="Tarifa" />
+        </EntityType>
+        <EntityType Name="TarifaManagment">
+          <Key>
+            <PropertyRef Name="IdTarifaMangment" />
+          </Key>
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="IdCategory" Type="Int32" Nullable="false" />
+          <Property Name="Base" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FeePorcentaje" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Reference" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdTarifaMangment" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Categorys" Relationship="FacturacionModel.FK_TarifaManagment_Categorys" FromRole="TarifaManagment" ToRole="Categorys" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_TarifaManagment_Tarifa" FromRole="TarifaManagment" ToRole="Tarifa" />
+          <NavigationProperty Name="TarifaManagment1" Relationship="FacturacionModel.FK_TarifaManagment_TarifaManagment" FromRole="TarifaManagment" ToRole="TarifaManagment1" />
+          <NavigationProperty Name="TarifaManagment2" Relationship="FacturacionModel.FK_TarifaManagment_TarifaManagment" FromRole="TarifaManagment1" ToRole="TarifaManagment" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdUser" />
+          </Key>
+          <Property Name="IdUser" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="usuario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="UsuariosRoles" Relationship="FacturacionModel.FK_UsuariosRoles_Usuarios" FromRole="Usuarios" ToRole="UsuariosRoles" />
+        </EntityType>
+        <EntityType Name="UsuariosRoles">
+          <Key>
+            <PropertyRef Name="IdUsuarioRoles" />
+          </Key>
+          <Property Name="IdUsuarioRoles" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role" Type="Int32" Nullable="false" />
+          <Property Name="usuario" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Roles" Relationship="FacturacionModel.FK_UsuariosRoles_Roles" FromRole="UsuariosRoles" ToRole="Roles" />
+          <NavigationProperty Name="Usuarios" Relationship="FacturacionModel.FK_UsuariosRoles_Usuarios" FromRole="UsuariosRoles" ToRole="Usuarios" />
+        </EntityType>
+        <Association Name="FK_Boarding_Categorys1">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="1" />
+          <End Type="FacturacionModel.Boarding" Role="Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Boarding">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boarding_Periodicitys1">
+          <End Type="FacturacionModel.Periodicitys" Role="Periodicitys" Multiplicity="1" />
+          <End Type="FacturacionModel.Boarding" Role="Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Boarding">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Catalog_Boarding">
+          <End Type="FacturacionModel.Catalog_Boarding" Role="Catalog_Boarding" Multiplicity="1" />
+          <End Type="FacturacionModel.Catalog_Boarding" Role="Catalog_Boarding1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Catalog_Boarding">
+              <PropertyRef Name="IdCatalog" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding1">
+              <PropertyRef Name="IdCatalog" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="1" />
+          <End Type="FacturacionModel.Catalog_Boarding" Role="Catalog_Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Catalog_Boarding_Periodicitys">
+          <End Type="FacturacionModel.Periodicitys" Role="Periodicitys" Multiplicity="1" />
+          <End Type="FacturacionModel.Catalog_Boarding" Role="Catalog_Boarding" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Catalog_Boarding">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="1" />
+          <End Type="FacturacionModel.Liquidation" Role="Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="idCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="1" />
+          <End Type="FacturacionModel.Managment" Role="Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="1" />
+          <End Type="FacturacionModel.TarifaManagment" Role="TarifaManagment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="TarifaManagment">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inversores_Inversores">
+          <End Type="FacturacionModel.Inversores" Role="Inversores" Multiplicity="1" />
+          <End Type="FacturacionModel.Inversores" Role="Inversores1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Inversores">
+              <PropertyRef Name="IdInversor" />
+            </Principal>
+            <Dependent Role="Inversores1">
+              <PropertyRef Name="IdInversor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PortFolios_Inversores">
+          <End Type="FacturacionModel.Inversores" Role="Inversores" Multiplicity="0..1" />
+          <End Type="FacturacionModel.PortFolios" Role="PortFolios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inversores">
+              <PropertyRef Name="IdInversor" />
+            </Principal>
+            <Dependent Role="PortFolios">
+              <PropertyRef Name="IdInversor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Periodicitys">
+          <End Type="FacturacionModel.Periodicitys" Role="Periodicitys" Multiplicity="1" />
+          <End Type="FacturacionModel.Liquidation" Role="Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Sub_Categogy">
+          <End Type="FacturacionModel.Sub_Categogy" Role="Sub_Categogy" Multiplicity="1" />
+          <End Type="FacturacionModel.Liquidation" Role="Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sub_Categogy">
+              <PropertyRef Name="Id_Sub_Category" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="IdSubCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Liquidation_Tarifa">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.Liquidation" Role="Liquidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Liquidation">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Managment">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.Managment" Role="Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managment_Periodicitys">
+          <End Type="FacturacionModel.Periodicitys" Role="Periodicitys" Multiplicity="1" />
+          <End Type="FacturacionModel.Managment" Role="Managment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Periodicitys">
+              <PropertyRef Name="IdPeriodicity" />
+            </Principal>
+            <Dependent Role="Managment">
+              <PropertyRef Name="IdPeriodicity" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Menu_Menu">
+          <End Type="FacturacionModel.Menu" Role="Menu" Multiplicity="0..1" />
+          <End Type="FacturacionModel.Menu" Role="Menu1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Menu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Menu1">
+              <PropertyRef Name="IdFather" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProjectManagers_PortFolios">
+          <End Type="FacturacionModel.PortFolios" Role="PortFolios" Multiplicity="0..1" />
+          <End Type="FacturacionModel.ProjectManagers" Role="ProjectManagers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PortFolios">
+              <PropertyRef Name="IdPortfolio" />
+            </Principal>
+            <Dependent Role="ProjectManagers">
+              <PropertyRef Name="IdPortfolio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsuariosRoles_Roles">
+          <End Type="FacturacionModel.Roles" Role="Roles" Multiplicity="1" />
+          <End Type="FacturacionModel.UsuariosRoles" Role="UsuariosRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="IdRole" />
+            </Principal>
+            <Dependent Role="UsuariosRoles">
+              <PropertyRef Name="role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Reo_Tarifa">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.Tarifa_Liquidation_Reo" Role="Tarifa_Liquidation_Reo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Reo">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Unsecured_Tarifa">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.Tarifa_Liquidation_Unsecured" Role="Tarifa_Liquidation_Unsecured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Unsecured">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_Tarifa">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.TarifaManagment" Role="TarifaManagment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="TarifaManagment">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TarifaManagment_TarifaManagment">
+          <End Type="FacturacionModel.TarifaManagment" Role="TarifaManagment" Multiplicity="1" />
+          <End Type="FacturacionModel.TarifaManagment" Role="TarifaManagment1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="TarifaManagment">
+              <PropertyRef Name="IdTarifaMangment" />
+            </Principal>
+            <Dependent Role="TarifaManagment1">
+              <PropertyRef Name="IdTarifaMangment" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsuariosRoles_Usuarios">
+          <End Type="FacturacionModel.Usuarios" Role="Usuarios" Multiplicity="1" />
+          <End Type="FacturacionModel.UsuariosRoles" Role="UsuariosRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUser" />
+            </Principal>
+            <Dependent Role="UsuariosRoles">
+              <PropertyRef Name="usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="SP_GetSummaryFacturacion_Result">
+          <Property Type="String" Name="Concepto" Nullable="false" MaxLength="11" />
+          <Property Type="Int32" Name="idSummary" Nullable="false" />
+          <Property Type="Int32" Name="IdInversor" Nullable="false" />
+          <Property Type="Int32" Name="IdPortfolio" Nullable="true" />
+          <Property Type="Int32" Name="IdProjectManager" Nullable="false" />
+          <Property Type="String" Name="Periodicity" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="invoice" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="totalAmount" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="SECURED" Nullable="false" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="REO" Nullable="false" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="UNSECURED" Nullable="false" Precision="18" Scale="2" />
+        </ComplexType>
+        <Association Name="FK_Tarifa_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="0..1" />
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Tarifa">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sub_Categogy_Categorys">
+          <End Type="FacturacionModel.Categorys" Role="Categorys" Multiplicity="0..1" />
+          <End Type="FacturacionModel.Sub_Categogy" Role="Sub_Categogy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorys">
+              <PropertyRef Name="IdCategory" />
+            </Principal>
+            <Dependent Role="Sub_Categogy">
+              <PropertyRef Name="IdCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Tarifa_Liquidation_Secured">
+          <Key>
+            <PropertyRef Name="IdTarifaLiquidationSecured" />
+          </Key>
+          <Property Name="IdTarifaLiquidationSecured" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdInversor" Type="Int32" Nullable="false" />
+          <Property Name="IdPortfolio" Type="Int32" Nullable="false" />
+          <Property Name="IdSubCategory" Type="Int32" Nullable="false" />
+          <Property Name="IdTarifa" Type="Int32" Nullable="false" />
+          <Property Name="Reference" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FeeEuro" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Tarifa" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Secured_Tarifa" FromRole="Tarifa_Liquidation_Secured" ToRole="Tarifa" />
+          <NavigationProperty Name="Sub_Categogy" Relationship="FacturacionModel.FK_Tarifa_Liquidation_Secured_Sub_Categogy" FromRole="Tarifa_Liquidation_Secured" ToRole="Sub_Categogy" />
+        </EntityType>
+        <Association Name="FK_Tarifa_Liquidation_Secured_Tarifa">
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="1" />
+          <End Type="FacturacionModel.Tarifa_Liquidation_Secured" Role="Tarifa_Liquidation_Secured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarifa">
+              <PropertyRef Name="IdTarifa" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Secured">
+              <PropertyRef Name="IdTarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Liquidation_Secured_Sub_Categogy">
+          <End Type="FacturacionModel.Sub_Categogy" Role="Sub_Categogy" Multiplicity="1" />
+          <End Type="FacturacionModel.Tarifa_Liquidation_Secured" Role="Tarifa_Liquidation_Secured" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sub_Categogy">
+              <PropertyRef Name="Id_Sub_Category" />
+            </Principal>
+            <Dependent Role="Tarifa_Liquidation_Secured">
+              <PropertyRef Name="IdSubCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarifa_Sub_Categogy">
+          <End Type="FacturacionModel.Sub_Categogy" Role="Sub_Categogy" Multiplicity="0..1" />
+          <End Type="FacturacionModel.Tarifa" Role="Tarifa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sub_Categogy">
+              <PropertyRef Name="Id_Sub_Category" />
+            </Principal>
+            <Dependent Role="Tarifa">
+              <PropertyRef Name="IdSubCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FacturacionModelStoreContainer" CdmEntityContainer="FacturacionEntities">
+          <EntitySetMapping Name="Boarding">
+            <EntityTypeMapping TypeName="FacturacionModel.Boarding">
+              <MappingFragment StoreEntitySet="Boarding">
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="Invoice" ColumnName="Invoice" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="IdPeriodicity" ColumnName="IdPeriodicity" />
+                <ScalarProperty Name="idCategory" ColumnName="idCategory" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="IdBoarding" ColumnName="IdBoarding" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Catalog_Boarding">
+            <EntityTypeMapping TypeName="FacturacionModel.Catalog_Boarding">
+              <MappingFragment StoreEntitySet="Catalog_Boarding">
+                <ScalarProperty Name="IdPeriodicity" ColumnName="IdPeriodicity" />
+                <ScalarProperty Name="idCategory" ColumnName="idCategory" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="IdCatalog" ColumnName="IdCatalog" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categorys">
+            <EntityTypeMapping TypeName="FacturacionModel.Categorys">
+              <MappingFragment StoreEntitySet="Categorys">
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="IdCategory" ColumnName="IdCategory" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inversores">
+            <EntityTypeMapping TypeName="FacturacionModel.Inversores">
+              <MappingFragment StoreEntitySet="Inversores">
+                <ScalarProperty Name="IdKepler" ColumnName="IdKepler" />
+                <ScalarProperty Name="Inversor" ColumnName="Inversor" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Liquidation">
+            <EntityTypeMapping TypeName="FacturacionModel.Liquidation">
+              <MappingFragment StoreEntitySet="Liquidation">
+                <ScalarProperty Name="FeeEuro" ColumnName="FeeEuro" />
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Base" ColumnName="Base" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="IdPeriodicity" ColumnName="IdPeriodicity" />
+                <ScalarProperty Name="Invoice" ColumnName="Invoice" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="IdSubCategory" ColumnName="IdSubCategory" />
+                <ScalarProperty Name="idCategory" ColumnName="idCategory" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="Id_Liquidation" ColumnName="Id_Liquidation" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Managment">
+            <EntityTypeMapping TypeName="FacturacionModel.Managment">
+              <MappingFragment StoreEntitySet="Managment">
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="IdTarifaMagnament" ColumnName="IdTarifaMagnament" />
+                <ScalarProperty Name="IdManagment" ColumnName="IdManagment" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="FeePorcentaje" ColumnName="FeePorcentaje" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Base" ColumnName="Base" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="IdPeriodicity" ColumnName="IdPeriodicity" />
+                <ScalarProperty Name="Invoice" ColumnName="Invoice" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="IdCategory" ColumnName="IdCategory" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Menu">
+            <EntityTypeMapping TypeName="FacturacionModel.Menu">
+              <MappingFragment StoreEntitySet="Menu">
+                <ScalarProperty Name="IdFather" ColumnName="IdFather" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Periodicitys">
+            <EntityTypeMapping TypeName="FacturacionModel.Periodicitys">
+              <MappingFragment StoreEntitySet="Periodicitys">
+                <ScalarProperty Name="Periodicity" ColumnName="Periodicity" />
+                <ScalarProperty Name="IdPeriodicity" ColumnName="IdPeriodicity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PortFolios">
+            <EntityTypeMapping TypeName="FacturacionModel.PortFolios">
+              <MappingFragment StoreEntitySet="PortFolios">
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="Porfolio" ColumnName="Porfolio" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProjectManagers">
+            <EntityTypeMapping TypeName="FacturacionModel.ProjectManagers">
+              <MappingFragment StoreEntitySet="ProjectManagers">
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="ProjectManager" ColumnName="ProjectManager" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="FacturacionModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="IdRole" ColumnName="IdRole" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sub_Categogy">
+            <EntityTypeMapping TypeName="FacturacionModel.Sub_Categogy">
+              <MappingFragment StoreEntitySet="Sub-Categogy">
+                <ScalarProperty Name="IdCategory" ColumnName="IdCategory" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id_Sub_Category" ColumnName="Id_Sub_Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tarifa">
+            <EntityTypeMapping TypeName="FacturacionModel.Tarifa">
+              <MappingFragment StoreEntitySet="Tarifa">
+                <ScalarProperty Name="IdSubCategory" ColumnName="IdSubCategory" />
+                <ScalarProperty Name="IdCategory" ColumnName="IdCategory" />
+                <ScalarProperty Name="TarifaName" ColumnName="TarifaName" />
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tarifa_Liquidation_Reo">
+            <EntityTypeMapping TypeName="FacturacionModel.Tarifa_Liquidation_Reo">
+              <MappingFragment StoreEntitySet="Tarifa_Liquidation_Reo">
+                <ScalarProperty Name="FeeEuro" ColumnName="FeeEuro" />
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="Id_Tarifa_Liquidation_Reo" ColumnName="Id_Tarifa_Liquidation_Reo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tarifa_Liquidation_Unsecured">
+            <EntityTypeMapping TypeName="FacturacionModel.Tarifa_Liquidation_Unsecured">
+              <MappingFragment StoreEntitySet="Tarifa_Liquidation_Unsecured">
+                <ScalarProperty Name="TramoFee4" ColumnName="TramoFee4" />
+                <ScalarProperty Name="TramoFee3" ColumnName="TramoFee3" />
+                <ScalarProperty Name="TramoFee2" ColumnName="TramoFee2" />
+                <ScalarProperty Name="TramoFee1" ColumnName="TramoFee1" />
+                <ScalarProperty Name="Tramo3" ColumnName="Tramo3" />
+                <ScalarProperty Name="Tramo2" ColumnName="Tramo2" />
+                <ScalarProperty Name="Tramo1" ColumnName="Tramo1" />
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="Id_Tarifa_Liquidation_Unsecured" ColumnName="Id_Tarifa_Liquidation_Unsecured" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TarifaManagment">
+            <EntityTypeMapping TypeName="FacturacionModel.TarifaManagment">
+              <MappingFragment StoreEntitySet="TarifaManagment">
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="IdTarifaMangment" ColumnName="IdTarifaMangment" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="FeePorcentaje" ColumnName="FeePorcentaje" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Base" ColumnName="Base" />
+                <ScalarProperty Name="IdCategory" ColumnName="IdCategory" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuarios">
+            <EntityTypeMapping TypeName="FacturacionModel.Usuarios">
+              <MappingFragment StoreEntitySet="Usuarios">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="usuario" ColumnName="usuario" />
+                <ScalarProperty Name="IdUser" ColumnName="IdUser" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsuariosRoles">
+            <EntityTypeMapping TypeName="FacturacionModel.UsuariosRoles">
+              <MappingFragment StoreEntitySet="UsuariosRoles">
+                <ScalarProperty Name="usuario" ColumnName="usuario" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="IdUsuarioRoles" ColumnName="IdUsuarioRoles" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_GetSummaryFacturacion" FunctionName="FacturacionModel.Store.SP_GetSummaryFacturacion">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FacturacionModel.SP_GetSummaryFacturacion_Result">
+                <ScalarProperty Name="Concepto" ColumnName="Concepto" />
+                <ScalarProperty Name="idSummary" ColumnName="idSummary" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdProjectManager" ColumnName="IdProjectManager" />
+                <ScalarProperty Name="Periodicity" ColumnName="Periodicity" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="invoice" ColumnName="invoice" />
+                <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+                <ScalarProperty Name="SECURED" ColumnName="SECURED" />
+                <ScalarProperty Name="REO" ColumnName="REO" />
+                <ScalarProperty Name="UNSECURED" ColumnName="UNSECURED" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="Tarifa_Liquidation_Secured">
+            <EntityTypeMapping TypeName="FacturacionModel.Tarifa_Liquidation_Secured">
+              <MappingFragment StoreEntitySet="Tarifa_Liquidation_Secured">
+                <ScalarProperty Name="FeeEuro" ColumnName="FeeEuro" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="IdTarifa" ColumnName="IdTarifa" />
+                <ScalarProperty Name="IdSubCategory" ColumnName="IdSubCategory" />
+                <ScalarProperty Name="IdPortfolio" ColumnName="IdPortfolio" />
+                <ScalarProperty Name="IdInversor" ColumnName="IdInversor" />
+                <ScalarProperty Name="IdTarifaLiquidationSecured" ColumnName="IdTarifaLiquidationSecured" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

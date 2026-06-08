@@ -1,0 +1,116 @@
+﻿@model BaseDatos.Catalog_Boarding
+
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdCatalog)
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+<div class="container">
+    <span class="caption-subject font-blue-sharp bold uppercase" id="textocentrado">
+        Editar Catalog Boarding
+    </span>
+    @if (!string.IsNullOrEmpty(ViewBag.Message))
+    {
+        if (ViewBag.Success)
+        {
+            <div class="alert alert-success modal-open">
+                <strong><i class="fas fa-info"></i> Exito </strong>@ViewBag.Message
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                <strong><i class="fas fa-exclamation-triangle"></i> Error </strong>@ViewBag.Message
+            </div>
+        }
+    }
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-3">
+                            @if (ViewBag.ListInversores != null)
+                            {
+                                @Html.LabelFor(Model => Model.IdInversor)
+                                var cargaPortfolio = "loadSelect(this,'#IdPortfolio','" + Html.Raw(Url.Content("~/PortFolios/PortfolioByInversor")) + "');";
+                                @Html.DropDownList("ListInversores", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "idinversor", @onchange = cargaPortfolio, @Name = "idinversor" })
+
+                                @Html.ValidationMessageFor(Model => Model.IdInversor, "", new { @class = "text-danger" })
+                            }
+                        </div>
+                        <div class="col-md-3">
+                            @Html.LabelFor(model => model.IdPortfolio, htmlAttributes: new { @class = "control-label " })
+                            @{
+                                var cargaPrejectManagment = "loadSelect(this,'#IdProjetManager','" + Html.Raw(Url.Content("~/ProjectManger/ProjectManagmentBYPortfolio")) + "');";
+                            }
+                            @Html.DropDownList("ListPortfolios", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "IdPortfolio", @onchange = cargaPrejectManagment, @Name = "idportfolio" })
+                            @Html.ValidationMessageFor(model => model.IdPortfolio, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-3">
+                            @Html.LabelFor(model => model.IdProjectManager, htmlAttributes: new { @class = "control-label " })
+
+                            @Html.DropDownList("ListProjectManagment", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "IdProjetManager", @Name = "IdProjectManager" })
+                            @Html.ValidationMessageFor(model => model.IdProjectManager, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-3">
+                            @Html.LabelFor(Model => Model.Categorys.Category)
+                            @Html.DropDownListFor(Model => Model.idCategory, ViewBag.Category as SelectList, "Selecione", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(Model => Model.idCategory, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group col-md-3">
+                            @Html.LabelFor(Model => Model.Periodicitys.Periodicity)
+                            @Html.DropDownListFor(Model => Model.IdPeriodicity, ViewBag.PerioDicity as SelectList, "Selecione", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(Model => Model.IdPeriodicity, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <input type="submit" value="Guardar" class="btn btn-primary" />
+                            <input type="button" value="Volver" onclick="ReturnAlView()" class="btn btn-default" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+</div>
+}
+
+
+<script type="text/javascript">
+
+    function ReturnAlView() {
+        window.location.href = '/CatalogBoarding/ListCatalogBoarding';
+    }
+    $(".alert").fadeTo(4000, 500).slideUp(500, function () {
+        $(".alert").alert('close');
+        window.location.href = '/CatalogBoarding/ListCatalogBoarding';
+    });
+    $("#IdInversor").change(function () {
+        $("#IdPortfolio").attr("disabled", false);
+    });
+
+    $("#IdPortfolio").change(function () {
+        if (this.val()) {
+            $("#IdProjetManager").attr("disabled", false);
+        }
+    });
+    $(document).ready(function () {
+        $("#idiversor").change(function () {
+            $.get("/CatalogBoarding/GetStatelist", { idiversor: $("#idiversor").val() }, function (data) {
+                $("#idportfolio").empty();
+                $.each(data, function (index, row) {
+                    $("#idportfolio").append("<option value='" + row.IdPortfolio + "'>" + row.Porfolio + "</option>")
+                });
+            });
+        })
+    });
+</script>

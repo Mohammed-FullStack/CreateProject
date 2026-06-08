@@ -1,0 +1,43 @@
+﻿if (typeof jQuery !== "undefined") {
+    $(document).ready(function() {
+        // busqueda en tablas
+        $('.table-searchby').dataTable({
+            "order": [
+
+            ],
+            "searching": true,
+            "paging": false,
+            "info": false,
+            "language": {
+                "search": txtSearchTable,
+                "emptyTable": txtEmptyTable,
+                "zeroRecords": txtEmptyTable,
+                "decimal": ",",
+                "thousands": "."
+            },
+            "columnDefs": [
+                { "orderable": false, "targets": '_all' }
+            ]
+        });
+
+        $('.table-scroller').dataTable({
+            "scrollY": '300',
+            "scrollX": true,
+            "order": [
+
+            ],
+            "searching": true,
+            "paging": false,
+            "info": false,
+            "language": {
+                "emptyTable": txtEmptyTable,
+                "zeroRecords": txtEmptyTable,
+                "decimal": ",",
+                "thousands": "."
+            },
+            "columnDefs": [
+                { "orderable": false, "targets": '_all' }
+            ],
+        });
+    });
+}

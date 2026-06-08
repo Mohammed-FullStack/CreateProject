@@ -1,0 +1,61 @@
+﻿@{ 
+    Layout = null;
+}
+
+
+
+        
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+            <ul class="nav nav-tabs" id="nav-tab" role="tablist" >
+          
+                <li class="active"><a class="nav-item nav-link active" href="~/Summary/IndexSummary">Summary</a></li>
+                <li><a class="nav-item nav-link" data-toggle="tab" role="tab" id="1"  href="~/boarding/ListaBoarding">Boarding</a></li>
+                <li><a class="nav-item nav-link" data-toggle="tab" role="tab" id="2" href="~/Managment/Indexs"> Managment</a></li>
+                <li><a class="nav-item nav-link" data-toggle="tab" role="tab" id="3"  href="~/Liquidation/ListLiquidation" >Liquidation</a></li>
+            </ul>
+       
+        </div>
+
+
+ <script>
+
+        $(document).ready(function () {
+
+
+            var activeTab = @Html.Raw(@ViewBag.TabToShow);
+
+
+            var pestanaInicial = $("#nav-home-tab");
+            pestanaInicial.removeClass("active");
+            pestanaInicial.parent().removeClass("active");
+            console.log(pestanaInicial);
+            //console.log(pestanaInicial.parent());
+
+            var pestana = $("#" + activeTab);
+            pestana.addClass("active");
+            pestana.parent().addClass("active");
+
+            if (activeTab == 1) {
+                //$("#nav-home").removeClass("active");
+                $("#nav-home").removeClass("show active");
+                $("#nav-profile").addClass("show active");
+            }
+            else if (activeTab == 2) {
+                $("#nav-home").removeClass("show active");
+                $("#nav-contact").addClass("show active");
+            }
+            else if (activeTab == 3) {
+                $("#nav-home").removeClass("show active");
+                $("#nav-Liquidation").addClass("show active");
+            }
+
+
+
+        });
+
+
+    </script>

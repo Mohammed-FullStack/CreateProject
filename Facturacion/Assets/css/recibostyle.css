@@ -1,0 +1,88 @@
+body {
+    font-size: 14px;
+    font-family: "Calibri";
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.number {
+    text-align: right;
+}
+
+.center {
+    text-align: center;
+}
+
+.padding-left-50 {
+    padding-left: 50px;
+}
+
+.tdBorder {
+    border: 1px solid black;
+}
+
+#container {
+    text-align: left;
+    width: 800px;
+    margin-top: 20px;
+    margin-right: auto;
+    margin-bottom: 0px;
+    margin-left: auto;
+    border: solid 2.5px black;
+}
+
+.cont1 {
+    height: 430px;
+    width: 700px;
+    margin-top: 10px;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.cont2 {
+    height: 60px;
+    width: 700px;
+    border-top: solid 2.5px black;
+    text-align: center;
+    margin-left: 25px;
+    font-size: 10px;
+}
+
+.tder {
+    text-align: right;
+}
+
+.tcent {
+    text-align: center;
+}
+
+.timptotal {
+    font-weight: bold;
+}
+
+.caja_cif {
+    width: 80%;
+    float: right;
+}
+
+th {
+    border-bottom: solid 2px black;
+}
+
+input {
+    width: 100%;
+    border: solid 1.3px black;
+}
+
+table {
+    height: 380px;
+    width: 700;
+    text-align: left;
+}
+
+.info {
+    font-size: 12px;
+    margin-bottom: 82px;
+    margin-left: 82px;
+}

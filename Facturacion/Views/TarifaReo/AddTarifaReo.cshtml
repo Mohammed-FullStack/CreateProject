@@ -1,0 +1,144 @@
+﻿@model BaseDatos.Tarifa_Liquidation_Reo
+
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+<div class="container">
+    <span class="caption-subject font-blue-sharp bold uppercase" id="textocentrado">
+        Añadir Tarifa Reo
+    </span>
+    @if (!string.IsNullOrEmpty(ViewBag.Message))
+    {
+        if (ViewBag.Success)
+        {
+            <div class="alert alert-success modal-open">
+                <strong><i class="fas fa-info"></i> Exito </strong>@ViewBag.Message
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                <strong><i class="fas fa-exclamation-triangle"></i> Error </strong>@ViewBag.Message
+            </div>
+        }
+    }
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    @if (ViewBag.ListInversores != null)
+                    {
+                        @Html.LabelFor(Model => Model.InversorName)
+                        var cargaPortfolio = "loadSelect(this,'#IdPortfolio','" + Html.Raw(Url.Content("~/PortFolios/PortfolioByInversor")) + "');";
+                        @Html.DropDownList("ListInversores", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "idinversor", @onchange = cargaPortfolio, @Name = "idinversor" })
+                        @Html.ValidationMessageFor(Model => Model.IdInversor, "", new { @class = "text-danger" })
+                    }
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.PortfolioName, htmlAttributes: new { @class = "control-label " })
+                    @Html.DropDownList("ListPortfolios", null, "Selecione", htmlAttributes: new { @class = "form-control  ", @id = "IdPortfolio", @Name = "idportfolio" })
+                    @Html.ValidationMessageFor(model => model.IdPortfolio, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.Tarifa, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.Tarifa.TarifaName, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Tarifa.TarifaName, "", new { @class = "text-danger" })
+
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.Reference)
+                    @Html.EditorFor(model => model.Reference, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Reference, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    <i class="fa  fa-info-circle" title="Introduce ciento por ciento Ejemplo : 100% = 100.00"></i>
+                    @Html.LabelFor(model => model.Fee)
+                    <input type="radio" value="Euro" id="option2" name="FeeTypeSelected" />
+                    <div class="input-group">
+                        @Html.EditorFor(model => model.Fee, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">%</div>
+                        </div>
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Fee, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group col-md-3">
+                    @Html.LabelFor(model => model.FeeEuro)
+                    <input type="radio" value="Euro" id="option1" name="FeeTypeSelected" />
+                    <div class="input-group">
+                        @Html.EditorFor(model => model.FeeEuro, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">€</div>
+                        </div>
+                    </div>
+                    @Html.ValidationMessageFor(model => model.FeeEuro, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <input type="submit" value="Guardar" class="btn btn-primary" />
+                    <input type="button" value="Volver" onclick="ReturnAlView()" class="btn btn-default" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+}
+
+
+<script type="text/javascript">
+
+
+    function ReturnAlView() {
+        window.location.href = '/TarifaReo/IndexTarifaReo';
+    }
+    $(document).ready(function () {
+        $("#IdInversor").change(function () {
+            $.get("/TarifaReo/GetStatelist", { idinversor: $("#IdInversor").val() }, function (data) {
+                $("#IdPortfolio").empty();
+                $.each(data, function (index, row) {
+                    $("#IdPortfolio").append("<option value='" + row.IdPortfolio + "'>" + row.Porfolio + "</option>")
+                });
+            });
+        })
+    });
+    $('input[type=radio]').change(function () {
+        if ($("#option1").is(':checked')) {
+
+            $("#Fee").prop('readonly', true).val(" ");
+
+            $("#FeeEuro").prop('readonly', false);
+
+
+
+        } else if ($("#option2").is(':checked')) {
+
+            $("#Fee").prop('readonly', false);
+
+            $("#FeeEuro").prop('readonly', true).val(" ");
+
+        }
+
+
+
+    });
+    $(".alert").fadeTo(1500, 150).slideUp(150, function () {
+        $(".alert").alert('close');
+        window.location.href = '/TarifaReo/IndexTarifaReo';
+    });
+</script>
+

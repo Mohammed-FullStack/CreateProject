@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{24DFF44A-4DF2-40B3-9F15-DA69915BF201}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BaseDatos</RootNamespace>
+    <AssemblyName>BaseDatos</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base.cs" />
+    <Compile Include="Boarding.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BusinessLogic\BoardingExtended.cs" />
+    <Compile Include="BusinessLogic\CatalogBoardingExtend.cs" />
+    <Compile Include="BusinessLogic\Excepciones\ValidationException.cs" />
+    <Compile Include="BusinessLogic\InversoresExtended.cs" />
+    <Compile Include="BusinessLogic\LiquidationExtended.cs" />
+    <Compile Include="BusinessLogic\ManagementExtended.cs" />
+    <Compile Include="BusinessLogic\ViewModel.cs" />
+    <Compile Include="BusinessLogic\ProjectManagersExtended.cs" />
+    <Compile Include="BusinessLogic\SummaryExtended.cs" />
+    <Compile Include="BusinessLogic\TarifaManagmentExtended.cs" />
+    <Compile Include="BusinessLogic\Tarifa_Liquidation_ReoExtended.cs" />
+    <Compile Include="BusinessLogic\Tarifa_Liquidation_SecuredExtended.cs" />
+    <Compile Include="BusinessLogic\Tarifa_Liquidation_UnsecuredExtended.cs" />
+    <Compile Include="Catalog_Boarding.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Category1.cs" />
+    <Compile Include="Categorys.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Facturacion.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facturacion.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Facturacion.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Facturacion.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facturacion.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="FacturationModel\OrderByHelper.cs" />
+    <Compile Include="Fee.cs" />
+    <Compile Include="Inversores.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Liquidation.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Login.cs" />
+    <Compile Include="Managment.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Menu.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MetaData\MetaDataAnnotations.cs" />
+    <Compile Include="Model\BusinessLogicKepler\CM_CoM_CompaniesMetaData.cs" />
+    <Compile Include="Model\BusinessLogicKepler\PM_PortfoliosMetadata.cs" />
+    <Compile Include="Model\CM_CoM_Companies.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\KeplerEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KeplerEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\KeplerEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\KeplerEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KeplerEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Model\MetadataKepler\MetaDataAnnotation.cs" />
+    <Compile Include="Model\PM_Owners.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\PM_Portfolios.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\PM_Teams.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\Repocitory\GenericRepositoryKepler.cs" />
+    <Compile Include="Model\Repocitory\IGenericRepositoryKepler.cs" />
+    <Compile Include="Model\Repocitory\SelectListHelperForRepositoryKepler.cs" />
+    <Compile Include="Model\UM_Roles.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\UM_Users.cs">
+      <DependentUpon>KeplerEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Periodicitys.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PortFolios.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectManagers.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reference.cs" />
+    <Compile Include="Repository\BoardingRepository.cs" />
+    <Compile Include="Repository\CatalogBoardingRepository.cs" />
+    <Compile Include="Repository\IGenericRepository.cs" />
+    <Compile Include="Repository\LiquidationRepository.cs" />
+    <Compile Include="Repository\MagnamentRepository.cs" />
+    <Compile Include="Repository\GenericRepository.cs" />
+    <Compile Include="Repository\SelectListHelperForRepository.cs" />
+    <Compile Include="Repository\SummaryRepository.cs" />
+    <Compile Include="Repository\TarifaMagnamentRepository.cs" />
+    <Compile Include="Repository\TarifaReoRepository.cs" />
+    <Compile Include="Repository\TarifaSecuredRepository.cs" />
+    <Compile Include="Repository\TarifaUnsecuredRepository.cs" />
+    <Compile Include="Roles.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetSummaryFacturacion_Result.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sub_Categogy.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tarifa.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TarifaManagment.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tarifa_Liquidation.cs" />
+    <Compile Include="Tarifa_Liquidation_Reo.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tarifa_Liquidation_Secured.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tarifa_Liquidation_Unsecured.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Usuarios.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsuariosRoles.cs">
+      <DependentUpon>Facturacion.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="Facturacion.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Facturacion.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Facturacion.edmx.diagram">
+      <DependentUpon>Facturacion.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Model\KeplerEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>KeplerEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model\KeplerEntities.edmx.diagram">
+      <DependentUpon>KeplerEntities.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Facturacion.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Facturacion.Context.cs</LastGenOutput>
+      <DependentUpon>Facturacion.edmx</DependentUpon>
+    </Content>
+    <Content Include="Facturacion.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Facturacion.edmx</DependentUpon>
+      <LastGenOutput>Facturacion.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model\KeplerEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KeplerEntities.edmx</DependentUpon>
+      <LastGenOutput>KeplerEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model\KeplerEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KeplerEntities.edmx</DependentUpon>
+      <LastGenOutput>KeplerEntities.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Model\NewFolder1\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

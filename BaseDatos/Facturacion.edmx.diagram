@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="73183d20742e49378e44b89d2588652b" Name="Diagram1" ZoomLevel="90">
+        <EntityTypeShape EntityType="FacturacionModel.Boarding" Width="1.5" PointX="6" PointY="18.25" />
+        <EntityTypeShape EntityType="FacturacionModel.Catalog_Boarding" Width="1.5" PointX="9" PointY="18.25" />
+        <EntityTypeShape EntityType="FacturacionModel.Categorys" Width="1.5" PointX="0.75" PointY="9.625" />
+        <EntityTypeShape EntityType="FacturacionModel.Inversores" Width="1.5" PointX="0.75" PointY="0.875" />
+        <EntityTypeShape EntityType="FacturacionModel.Liquidation" Width="1.5" PointX="6" PointY="12.5" />
+        <EntityTypeShape EntityType="FacturacionModel.Managment" Width="1.5" PointX="9" PointY="12.625" />
+        <EntityTypeShape EntityType="FacturacionModel.Menu" Width="1.5" PointX="5.75" PointY="3.75" />
+        <EntityTypeShape EntityType="FacturacionModel.Periodicitys" Width="1.5" PointX="3.75" PointY="19.75" />
+        <EntityTypeShape EntityType="FacturacionModel.PortFolios" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="FacturacionModel.ProjectManagers" Width="1.5" PointX="5.25" PointY="1.125" />
+        <EntityTypeShape EntityType="FacturacionModel.Roles" Width="1.5" PointX="0.75" PointY="5.125" />
+        <EntityTypeShape EntityType="FacturacionModel.Sub_Categogy" Width="1.5" PointX="3.75" PointY="7.875" />
+        <EntityTypeShape EntityType="FacturacionModel.Tarifa" Width="1.5" PointX="0.75" PointY="13.5" />
+        <EntityTypeShape EntityType="FacturacionModel.Tarifa_Liquidation_Reo" Width="1.5" PointX="3" PointY="15.625" />
+        <EntityTypeShape EntityType="FacturacionModel.Tarifa_Liquidation_Unsecured" Width="1.5" PointX="3" PointY="33.375" />
+        <EntityTypeShape EntityType="FacturacionModel.TarifaManagment" Width="1.5" PointX="3" PointY="11" />
+        <EntityTypeShape EntityType="FacturacionModel.Usuarios" Width="1.5" PointX="0.75" PointY="17" />
+        <EntityTypeShape EntityType="FacturacionModel.UsuariosRoles" Width="1.5" PointX="3" PointY="4.875" />
+        <AssociationConnector Association="FacturacionModel.FK_Boarding_Categorys1" />
+        <AssociationConnector Association="FacturacionModel.FK_Boarding_Periodicitys1" />
+        <AssociationConnector Association="FacturacionModel.FK_Catalog_Boarding_Catalog_Boarding" />
+        <AssociationConnector Association="FacturacionModel.FK_Catalog_Boarding_Categorys" />
+        <AssociationConnector Association="FacturacionModel.FK_Catalog_Boarding_Periodicitys" />
+        <AssociationConnector Association="FacturacionModel.FK_Liquidation_Categorys" />
+        <AssociationConnector Association="FacturacionModel.FK_Managment_Categorys" />
+        <AssociationConnector Association="FacturacionModel.FK_TarifaManagment_Categorys" />
+        <AssociationConnector Association="FacturacionModel.FK_Inversores_Inversores" />
+        <AssociationConnector Association="FacturacionModel.FK_PortFolios_Inversores" />
+        <AssociationConnector Association="FacturacionModel.FK_Liquidation_Periodicitys" />
+        <AssociationConnector Association="FacturacionModel.FK_Liquidation_Sub_Categogy" />
+        <AssociationConnector Association="FacturacionModel.FK_Liquidation_Tarifa" />
+        <AssociationConnector Association="FacturacionModel.FK_Managment_Managment" />
+        <AssociationConnector Association="FacturacionModel.FK_Managment_Periodicitys" />
+        <AssociationConnector Association="FacturacionModel.FK_Menu_Menu" />
+        <AssociationConnector Association="FacturacionModel.FK_ProjectManagers_PortFolios" />
+        <AssociationConnector Association="FacturacionModel.FK_UsuariosRoles_Roles" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Liquidation_Reo_Tarifa" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Liquidation_Unsecured_Tarifa" />
+        <AssociationConnector Association="FacturacionModel.FK_TarifaManagment_Tarifa" />
+        <AssociationConnector Association="FacturacionModel.FK_TarifaManagment_TarifaManagment" />
+        <AssociationConnector Association="FacturacionModel.FK_UsuariosRoles_Usuarios" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Categorys" />
+        <AssociationConnector Association="FacturacionModel.FK_Sub_Categogy_Categorys" />
+        <EntityTypeShape EntityType="FacturacionModel.Tarifa_Liquidation_Secured" Width="1.5" PointX="3" PointY="23.625" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Liquidation_Secured_Tarifa" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Liquidation_Secured_Sub_Categogy" />
+        <AssociationConnector Association="FacturacionModel.FK_Tarifa_Sub_Categogy" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
